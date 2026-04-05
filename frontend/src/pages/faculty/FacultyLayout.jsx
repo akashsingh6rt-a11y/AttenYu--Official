@@ -8,6 +8,7 @@ import SessionsPage from './SessionsPage'
 import AttendancePage from './AttendancePage'
 import FacultyODPage from './FacultyODPage'
 import TriProofSheet from './TriProofSheet'
+import FacultyAnalytics from './FacultyAnalytics'
 
 export default function FacultyLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -24,6 +25,7 @@ export default function FacultyLayout() {
             <Route path="attendance"    element={<AttendancePage />} />
             <Route path="od-requests"   element={<FacultyODPage />} />
             <Route path="triproof/:id"  element={<TriProofSheet />} />
+            <Route path="analytics"     element={<FacultyAnalytics />} />
           </Routes>
         </div>
       </div>

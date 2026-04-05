@@ -22,6 +22,7 @@ const navConfig = {
     { label: 'My Timetable', icon: CalendarDays,      to: '/faculty/timetable' },
     { label: 'Sessions',     icon: BookOpen,           to: '/faculty/sessions' },
     { label: 'Attendance',   icon: CheckSquare,        to: '/faculty/attendance' },
+    { label: 'Analytics',    icon: BarChart3,          to: '/faculty/analytics' },
     { label: 'OD Requests',  icon: FileText,           to: '/faculty/od-requests' },
   ],
   student: [

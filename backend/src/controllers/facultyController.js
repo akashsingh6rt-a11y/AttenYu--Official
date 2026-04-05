@@ -223,8 +223,167 @@ const getODRequests = async (req, res) => {
   }
 };
 
+/** POST /api/faculty/inapp-auth — opens 10-min in-app auth window */
+const openInAppAuth = async (req, res) => {
+  const { session_id } = req.body;
+  const WINDOW_MINUTES = 10;
+  try {
+    const facultyRes = await pool.query('SELECT id FROM faculty WHERE user_id=$1', [req.user.id]);
+    if (!facultyRes.rows.length) return res.status(404).json({ error: 'Faculty profile not found' });
+    const faculty_id = facultyRes.rows[0].id;
+
+    const sessionRes = await pool.query(
+      "SELECT * FROM sessions WHERE id=$1 AND faculty_id=$2 AND status != 'closed'",
+      [session_id, faculty_id]
+    );
+    if (!sessionRes.rows.length) return res.status(404).json({ error: 'Active session not found' });
+
+    const windowEnd = new Date(Date.now() + WINDOW_MINUTES * 60 * 1000);
+    await pool.query(
+      `UPDATE sessions
+       SET status='attendance_open',
+           attendance_window_start=NOW(),
+           attendance_window_end=$1,
+           duration_minutes=$2
+       WHERE id=$3`,
+      [windowEnd, WINDOW_MINUTES, session_id]
+    );
+
+    const session = sessionRes.rows[0];
+
+    // Pre-populate absent records for all students in section+dept
+    await pool.query(`
+      INSERT INTO attendance (student_id, session_id, status)
+      SELECT s.id, $1, 'absent'
+      FROM students s
+      WHERE s.section=$2 AND s.department=$3
+      ON CONFLICT DO NOTHING
+    `, [session_id, session.section, session.department]);
+
+    // Fetch all student user_ids in this section for DB notifications
+    const studentsRes = await pool.query(`
+      SELECT s.user_id FROM students s
+      WHERE s.section=$1 AND s.department=$2
+    `, [session.section, session.department]);
+
+    // Insert DB notification for every student
+    for (const row of studentsRes.rows) {
+      await pool.query(
+        'INSERT INTO notifications (user_id, message, type) VALUES ($1,$2,$3)',
+        [row.user_id, `📣 In-App Auth started for ${session.subject}! Mark your presence now (10 minutes).`, 'warning']
+      );
+    }
+
+    // Broadcast real-time to all students in the section room
+    const room = `section_${session.section}_${session.department}`;
+    req.io.to(room).emit('inapp:auth_started', {
+      session_id,
+      subject: session.subject,
+      classroom: session.classroom,
+      window_end: windowEnd,
+      duration_minutes: WINDOW_MINUTES,
+    });
+
+    // Also notify faculty monitoring the session
+    req.io.to(`session_${session_id}`).emit('inapp:auth_started', {
+      session_id,
+      subject: session.subject,
+      window_end: windowEnd,
+    });
+
+    res.json({ message: 'In-App Auth opened', window_end: windowEnd, session_id });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to open In-App Auth' });
+  }
+};
+
+/** GET /api/faculty/attendance-analytics — per-student attendance % for charts */
+const getAttendanceAnalytics = async (req, res) => {
+  try {
+    const facultyRes = await pool.query('SELECT id, department FROM faculty WHERE user_id=$1', [req.user.id]);
+    if (!facultyRes.rows.length) return res.status(404).json({ error: 'Faculty profile not found' });
+    const faculty_id = facultyRes.rows[0].id;
+
+    // Get the section(s) this faculty teaches
+    const ttRes = await pool.query(
+      'SELECT DISTINCT section, department FROM timetable WHERE faculty_id=$1',
+      [faculty_id]
+    );
+
+    if (!ttRes.rows.length) return res.json({ students: [], summary: { above90: 0, above80: 0, below75: 0, good: 0 } });
+
+    // Use first section+dept (most faculty have one)
+    const { section, department } = ttRes.rows[0];
+
+    const result = await pool.query(`
+      SELECT
+        u.name,
+        s.reg_no,
+        s.id as student_id,
+        COUNT(a.id)                                                          AS total_sessions,
+        COUNT(a.id) FILTER (WHERE a.status IN ('present','od'))              AS attended,
+        COUNT(a.id) FILTER (WHERE a.status = 'absent')                       AS absent,
+        ROUND(
+          COUNT(a.id) FILTER (WHERE a.status IN ('present','od'))::numeric /
+          NULLIF(COUNT(a.id), 0) * 100, 1
+        )                                                                    AS percentage
+      FROM students s
+      JOIN users u ON u.id = s.user_id
+      LEFT JOIN attendance a ON a.student_id = s.id
+      WHERE s.section=$1 AND s.department=$2
+      GROUP BY u.name, s.reg_no, s.id
+      ORDER BY percentage DESC NULLS LAST
+    `, [section, department]);
+
+    const students = result.rows.map(r => ({
+      ...r,
+      percentage: parseFloat(r.percentage) || 0,
+    }));
+
+    const summary = {
+      above90:  students.filter(s => s.percentage >= 90).length,
+      above80:  students.filter(s => s.percentage >= 80 && s.percentage < 90).length,
+      above75:  students.filter(s => s.percentage >= 75 && s.percentage < 80).length,
+      below75:  students.filter(s => s.percentage < 75).length,
+    };
+
+    // Subject-wise attendance (for bar chart)
+    const subjectRes = await pool.query(`
+      SELECT
+        se.subject,
+        COUNT(DISTINCT a.student_id)                                    AS total_students,
+        COUNT(a.id) FILTER (WHERE a.status IN ('present','od'))         AS present_count,
+        ROUND(
+          COUNT(a.id) FILTER (WHERE a.status IN ('present','od'))::numeric /
+          NULLIF(COUNT(a.id), 0) * 100, 1
+        )                                                               AS avg_attendance
+      FROM sessions se
+      JOIN attendance a ON a.session_id = se.id
+      JOIN students st ON st.id = a.student_id
+      WHERE se.faculty_id = $1
+        AND st.section = $2 AND st.department = $3
+        AND se.status = 'closed'
+      GROUP BY se.subject
+      ORDER BY avg_attendance DESC
+    `, [faculty_id, section, department]);
+
+    res.json({
+      students,
+      summary,
+      section,
+      department,
+      subject_stats: subjectRes.rows.map(r => ({ ...r, avg_attendance: parseFloat(r.avg_attendance) || 0 })),
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch analytics' });
+  }
+};
+
 module.exports = {
   startSession, startAttendance, endSession,
   getMySessions, getSessionStudents, markAttendance,
   getMyTimetable, getODRequests,
+  openInAppAuth, getAttendanceAnalytics,
 };

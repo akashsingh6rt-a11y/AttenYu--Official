@@ -10,7 +10,8 @@ const adminRoutes   = require('./src/routes/admin');
 const facultyRoutes = require('./src/routes/faculty');
 const studentRoutes = require('./src/routes/student');
 const triproofRoutes = require('./src/routes/triproof');
-const setupSocket   = require('./src/socket/socketHandler');
+const setupSocket        = require('./src/socket/socketHandler');
+const { startClassScheduler } = require('./src/services/classScheduler');
 
 const app = express();
 const server = http.createServer(app);
@@ -24,6 +25,9 @@ const io = new Server(server, {
 });
 
 setupSocket(io);
+
+// Start auto class scheduler (IST-based cron)
+startClassScheduler(io);
 
 // ─── Middleware ──────────────────────────────────────────────────
 app.use(cors({

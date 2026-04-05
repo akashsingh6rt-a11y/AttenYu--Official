@@ -7,9 +7,9 @@ import toast from 'react-hot-toast'
 import './Login.css'
 
 const SAMPLE_CREDENTIALS = [
-  { role: 'Admin',   email: 'admin@attenyu.edu',           password: 'Admin@123',   color: '#a78bfa' },
-  { role: 'Faculty', email: 'prof.sharma@attenyu.edu',     password: 'Faculty@123', color: '#34d399' },
-  { role: 'Student', email: 'rahul.21cs001@attenyu.edu',   password: 'Student@123', color: '#60a5fa' },
+  { role: 'Admin',   email: 'admin@attenyu.edu',                 password: 'Admin@123',   color: '#a78bfa' },
+  { role: 'Faculty', email: 's.lakshmi@attenyu.edu',             password: 'Faculty@123', color: '#34d399' },
+  { role: 'Student', email: 'akash.ra2411030020198@attenyu.edu', password: 'Student@123', color: '#60a5fa' },
 ]
 
 export default function Login() {
