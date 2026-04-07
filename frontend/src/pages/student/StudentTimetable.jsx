@@ -54,9 +54,21 @@ export default function StudentTimetable() {
       setActiveSessions(prev => [...prev, data])
     })
     socket.on('inapp:auth_closed', () => {})
+
+    // Real-time venue change by teacher or admin
+    socket.on('timetable:venue_updated', (data) => {
+      toast(`📍 ${data.faculty_name} moved "${data.subject.split('(')[0].trim()}" to ${data.new_classroom}`, {
+        icon: '🏛️', duration: 6000,
+      })
+      setTimetable(prev => prev.map(t =>
+        t.id === data.timetable_id ? { ...t, classroom: data.new_classroom } : t
+      ))
+    })
+
     return () => {
       socket.off('session:auto_started')
       socket.off('inapp:auth_closed')
+      socket.off('timetable:venue_updated')
     }
   }, [socket])
 

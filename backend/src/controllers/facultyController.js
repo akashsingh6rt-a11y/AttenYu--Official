@@ -1,5 +1,6 @@
 const pool = require('../config/db');
 const { scheduleBLE } = require('../services/bleScheduler');
+const { getISTNow, toMinutes, PERIOD_TIMES } = require('../services/classScheduler');
 
 // ─────────────────────────────────────────────
 // SESSION MANAGEMENT
@@ -15,6 +16,45 @@ const startSession = async (req, res) => {
     const facultyRes = await pool.query('SELECT id FROM faculty WHERE user_id=$1', [req.user.id]);
     if (!facultyRes.rows.length) return res.status(404).json({ error: 'Faculty profile not found' });
     const faculty_id = facultyRes.rows[0].id;
+
+    // ── Time-window enforcement ────────────────────────────────────
+    // If a timetable_id is provided, check that we are currently within
+    // the 50-minute window of that slot (IST). Reject if too early or too late.
+    if (timetable_id) {
+      const ttRow = await pool.query('SELECT time_slot, day FROM timetable WHERE id=$1', [timetable_id]);
+      if (ttRow.rows.length) {
+        const { time_slot, day } = ttRow.rows[0];
+        const { time: nowTime, dayName } = getISTNow();
+        const nowMin = toMinutes(nowTime);
+
+        // Must be the correct weekday
+        if (dayName !== day) {
+          return res.status(403).json({
+            error: `This class is scheduled for ${day}. You cannot start it on ${dayName}.`,
+          });
+        }
+
+        // Parse slot start (e.g. "08:00" from "08:00-08:50")
+        const slotStart = time_slot.split('-')[0].trim();
+        const startMin = toMinutes(slotStart);
+        const period = PERIOD_TIMES[slotStart];
+        const endMin = period ? toMinutes(period.end) : startMin + 50;
+
+        if (nowMin < startMin) {
+          const minsLeft = startMin - nowMin;
+          return res.status(403).json({
+            error: `This class hasn't started yet. It begins at ${slotStart} IST (${minsLeft} minutes from now).`,
+          });
+        }
+        if (nowMin >= endMin) {
+          return res.status(403).json({
+            error: `This class period has already ended (ended at ${period?.end || slotStart} IST). Sessions cannot be started for past periods.`,
+          });
+        }
+        // ✅ Within window — allow through
+      }
+    }
+    // ──────────────────────────────────────────────────────────────
 
     // Check for existing open session
     const existing = await pool.query(
@@ -205,6 +245,75 @@ const getMyTimetable = async (req, res) => {
   }
 };
 
+/** GET /api/faculty/classrooms — list of all available classrooms */
+const getAvailableClassrooms = async (req, res) => {
+  try {
+    const dbRooms = await pool.query('SELECT DISTINCT classroom FROM timetable ORDER BY classroom');
+    const dbList = dbRooms.rows.map(r => r.classroom);
+    const STATIC_ROOMS = [
+      'BMS 902', 'BMS 952', 'Admin Block 101', 'B-III 101',
+      'CS Lab 1', 'CS Lab 2', 'Exam Hall A', 'Exam Hall B',
+      'Seminar Hall', 'Mini Auditorium',
+    ];
+    const merged = [...new Set([...STATIC_ROOMS, ...dbList])].sort();
+    res.json({ classrooms: merged });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch classrooms' });
+  }
+};
+
+/** PATCH /api/faculty/timetable/:id/venue — faculty changes their classroom */
+const updateClassroomVenue = async (req, res) => {
+  const { id } = req.params;
+  const { classroom } = req.body;
+  if (!classroom || !classroom.trim()) {
+    return res.status(400).json({ error: 'Classroom is required' });
+  }
+  try {
+    const facultyRes = await pool.query('SELECT id FROM faculty WHERE user_id=$1', [req.user.id]);
+    if (!facultyRes.rows.length) return res.status(404).json({ error: 'Faculty profile not found' });
+    const faculty_id = facultyRes.rows[0].id;
+
+    // Ownership check — faculty can only edit their own timetable rows
+    const ttRes = await pool.query(
+      'SELECT * FROM timetable WHERE id=$1 AND faculty_id=$2',
+      [id, faculty_id]
+    );
+    if (!ttRes.rows.length) {
+      return res.status(403).json({ error: 'You do not own this timetable entry' });
+    }
+    const tt = ttRes.rows[0];
+
+    // Block change if a live session is running for this timetable slot
+    const liveSession = await pool.query(
+      `SELECT id FROM sessions WHERE faculty_id=$1 AND timetable_id=$2 AND status != 'closed'`,
+      [faculty_id, id]
+    );
+    if (liveSession.rows.length > 0) {
+      return res.status(409).json({ error: 'Cannot change venue while a live session is in progress for this class.' });
+    }
+
+    await pool.query('UPDATE timetable SET classroom=$1 WHERE id=$2', [classroom.trim(), id]);
+
+    // Real-time notify students
+    const room = `section_${tt.section}_${tt.department}`;
+    req.io.to(room).emit('timetable:venue_updated', {
+      timetable_id: parseInt(id),
+      subject: tt.subject,
+      day: tt.day,
+      time_slot: tt.time_slot,
+      new_classroom: classroom.trim(),
+      faculty_name: req.user.name,
+    });
+
+    res.json({ message: 'Classroom updated successfully', classroom: classroom.trim() });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update classroom' });
+  }
+};
+
 /** GET /api/faculty/od-requests */
 const getODRequests = async (req, res) => {
   try {
@@ -386,4 +495,5 @@ module.exports = {
   getMySessions, getSessionStudents, markAttendance,
   getMyTimetable, getODRequests,
   openInAppAuth, getAttendanceAnalytics,
+  getAvailableClassrooms, updateClassroomVenue,
 };

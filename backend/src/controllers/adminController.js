@@ -195,6 +195,140 @@ const deleteTimetable = async (req, res) => {
   }
 };
 
+/** PATCH /api/admin/timetable/:id/venue — admin changes any classroom */
+const updateTimetableVenue = async (req, res) => {
+  const { id } = req.params;
+  const { classroom } = req.body;
+  if (!classroom || !classroom.trim()) {
+    return res.status(400).json({ error: 'Classroom is required' });
+  }
+  try {
+    const ttRes = await pool.query(
+      `SELECT t.*, u.name as faculty_name FROM timetable t
+       JOIN faculty f ON f.id = t.faculty_id
+       JOIN users u ON u.id = f.user_id
+       WHERE t.id=$1`, [id]
+    );
+    if (!ttRes.rows.length) return res.status(404).json({ error: 'Timetable entry not found' });
+    const tt = ttRes.rows[0];
+
+    // Block if a live session is currently running for this slot
+    const liveSession = await pool.query(
+      `SELECT id FROM sessions WHERE faculty_id=$1 AND timetable_id=$2 AND status != 'closed'`,
+      [tt.faculty_id, id]
+    );
+    if (liveSession.rows.length > 0) {
+      return res.status(409).json({ error: 'Cannot change venue while a live session is in progress.' });
+    }
+
+    await pool.query('UPDATE timetable SET classroom=$1 WHERE id=$2', [classroom.trim(), id]);
+
+    // Notify students in real-time
+    const room = `section_${tt.section}_${tt.department}`;
+    req.io.to(room).emit('timetable:venue_updated', {
+      timetable_id: parseInt(id),
+      subject: tt.subject,
+      day: tt.day,
+      time_slot: tt.time_slot,
+      new_classroom: classroom.trim(),
+      faculty_name: tt.faculty_name,
+    });
+
+    res.json({ message: 'Classroom updated', classroom: classroom.trim() });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update classroom' });
+  }
+};
+
+/** GET /api/admin/classrooms — shared list of all classrooms */
+const getAvailableClassrooms = async (req, res) => {
+  try {
+    const dbRooms = await pool.query('SELECT DISTINCT classroom FROM timetable ORDER BY classroom');
+    const dbList = dbRooms.rows.map(r => r.classroom);
+    const STATIC_ROOMS = [
+      'BMS 902', 'BMS 952', 'Admin Block 101', 'B-III 101',
+      'CS Lab 1', 'CS Lab 2', 'Exam Hall A', 'Exam Hall B',
+      'Seminar Hall', 'Mini Auditorium',
+    ];
+    const merged = [...new Set([...STATIC_ROOMS, ...dbList])].sort();
+    res.json({ classrooms: merged });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch classrooms' });
+  }
+};
+
+/** GET /api/admin/class-detail?section=D&department=... — full class view */
+const getClassDetail = async (req, res) => {
+  const { section, department } = req.query;
+  if (!section || !department) {
+    return res.status(400).json({ error: 'section and department are required' });
+  }
+  try {
+    // Timetable for the class
+    const ttRes = await pool.query(`
+      SELECT t.*, u.name as faculty_name, f.subject_specialization
+      FROM timetable t
+      JOIN faculty f ON f.id = t.faculty_id
+      JOIN users u ON u.id = f.user_id
+      WHERE t.section=$1 AND t.department=$2
+      ORDER BY t.day, t.time_slot
+    `, [section, department]);
+
+    // All students in this class with per-student attendance stats
+    const studentsRes = await pool.query(`
+      SELECT
+        u.id as user_id,
+        u.name, u.email, u.created_at,
+        s.id as student_id, s.reg_no, s.section, s.department,
+        COUNT(a.id) as total_sessions,
+        COUNT(a.id) FILTER (WHERE a.status IN ('present','od')) as attended,
+        COUNT(a.id) FILTER (WHERE a.status = 'absent') as absent_count,
+        ROUND(
+          COUNT(a.id) FILTER (WHERE a.status IN ('present','od'))::numeric /
+          NULLIF(COUNT(a.id), 0) * 100, 1
+        ) as attendance_pct
+      FROM students s
+      JOIN users u ON u.id = s.user_id
+      LEFT JOIN attendance a ON a.student_id = s.id
+      WHERE s.section=$1 AND s.department=$2
+      GROUP BY u.id, u.name, u.email, u.created_at, s.id, s.reg_no, s.section, s.department
+      ORDER BY s.reg_no
+    `, [section, department]);
+
+    // Subject-wise attendance breakdown
+    const subjectRes = await pool.query(`
+      SELECT
+        se.subject,
+        COUNT(DISTINCT se.id) as total_sessions,
+        COUNT(a.id) FILTER (WHERE a.status IN ('present','od')) as total_present,
+        COUNT(a.id) FILTER (WHERE a.status = 'absent') as total_absent,
+        ROUND(
+          COUNT(a.id) FILTER (WHERE a.status IN ('present','od'))::numeric /
+          NULLIF(COUNT(a.id), 0) * 100, 1
+        ) as avg_attendance
+      FROM sessions se
+      JOIN attendance a ON a.session_id = se.id
+      JOIN students st ON st.id = a.student_id
+      WHERE st.section=$1 AND st.department=$2 AND se.status='closed'
+      GROUP BY se.subject
+      ORDER BY avg_attendance DESC
+    `, [section, department]);
+
+    res.json({
+      section,
+      department,
+      timetable: ttRes.rows,
+      students: studentsRes.rows.map(r => ({ ...r, attendance_pct: parseFloat(r.attendance_pct) || 0 })),
+      subject_stats: subjectRes.rows.map(r => ({ ...r, avg_attendance: parseFloat(r.avg_attendance) || 0 })),
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch class detail' });
+  }
+};
+
 // ─────────────────────────────────────────────
 // OD MANAGEMENT
 // ─────────────────────────────────────────────
@@ -309,6 +443,7 @@ module.exports = {
   getStudents, addStudent, updateStudent, deleteStudent,
   getFaculty, addFaculty, deleteFaculty,
   getTimetable, createTimetable, deleteTimetable,
+  updateTimetableVenue, getAvailableClassrooms, getClassDetail,
   getODRequests, reviewODRequest,
   getAnalytics,
 };
