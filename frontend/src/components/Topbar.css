@@ -1,3 +1,7 @@
+/* ================================================================
+   Topbar — Clean minimal style
+================================================================ */
+
 .topbar {
   position: sticky;
   top: 0;
@@ -5,77 +9,110 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
-  height: 64px;
+  padding: 0 2.5rem;
+  height: 60px;
   background: var(--topbar-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
 }
-.topbar-left { display: flex; align-items: center; gap: 1rem; }
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
 .topbar-menu-btn {
   display: none;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 0.4rem;
+  padding: 0.38rem;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.15s;
 }
 .topbar-menu-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
 .topbar-title {
   font-size: 1rem;
   font-weight: 700;
   color: var(--text-primary);
   font-family: 'Space Grotesk', sans-serif;
-}
-.topbar-right { display: flex; align-items: center; gap: 0.75rem; }
-.topbar-user { display: flex; align-items: center; gap: 0.75rem; }
-.topbar-role-pill {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 0.25rem 0.65rem;
-  border-radius: 100px;
-  letter-spacing: 0.06em;
-}
-.topbar-avatar {
-  width: 34px; height: 34px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-.topbar-name {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
+  letter-spacing: -0.01em;
 }
 
-/* ── Theme toggle button ── */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--border);
+  margin-left: 0.25rem;
+}
+
+.topbar-role-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 99px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.topbar-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.topbar-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Theme toggle */
 .theme-toggle-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--bg-hover);
+  width: 34px; height: 34px;
+  border-radius: 8px;
+  background: transparent;
   border: 1px solid var(--border);
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.18s ease;
   flex-shrink: 0;
 }
 .theme-toggle-btn:hover {
-  background: var(--accent-glow);
-  border-color: var(--accent);
-  color: var(--accent);
-  transform: rotate(15deg) scale(1.05);
+  background: var(--bg-hover);
+  border-color: var(--text-secondary);
+  color: var(--text-primary);
+  transform: scale(1.05);
 }
 
+/* Mobile */
 @media (max-width: 768px) {
   .topbar-menu-btn { display: flex; }
-  .topbar-name { display: none; }
-  .topbar { padding: 0 1rem; }
+  .topbar-name, .topbar-role-pill { display: none; }
+  .topbar { padding: 0 1.25rem; height: 56px; }
 }

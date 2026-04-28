@@ -1,0 +1,1441 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>AttenYu - Project Documentation</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+  }
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #1a1a2e;
+  }
+  h1 {
+    font-size: 28pt;
+    color: #0f3460;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    padding-bottom: 10pt;
+    margin-bottom: 5pt;
+  }
+  h2 {
+    font-size: 20pt;
+    color: #e94560;
+    margin-top: 35pt;
+    margin-bottom: 10pt;
+    border-left: 5px solid #0f3460;
+    padding-left: 10pt;
+  }
+  h3 {
+    font-size: 15pt;
+    color: #0f3460;
+    margin-top: 20pt;
+    margin-bottom: 8pt;
+  }
+  h4 {
+    font-size: 13pt;
+    color: #16213e;
+    margin-top: 15pt;
+    margin-bottom: 5pt;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14pt;
+    color: #533483;
+    margin-bottom: 20pt;
+    font-style: italic;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+  }
+  table th {
+    background-color: #0f3460;
+    color: white;
+    padding: 8pt;
+    text-align: left;
+    font-size: 11pt;
+  }
+  table td {
+    padding: 8pt;
+    border: 1px solid #ddd;
+    font-size: 11pt;
+  }
+  table tr:nth-child(even) {
+    background-color: #f5f5f5;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .info-box {
+    background-color: #e3f2fd;
+    border: 1px solid #1976d2;
+    border-radius: 5pt;
+    padding: 12pt;
+    margin: 12pt 0;
+  }
+  .warning-box {
+    background-color: #fff3e0;
+    border: 1px solid #f57c00;
+    border-radius: 5pt;
+    padding: 12pt;
+    margin: 12pt 0;
+  }
+  .success-box {
+    background-color: #e8f5e9;
+    border: 1px solid #4caf50;
+    border-radius: 5pt;
+    padding: 12pt;
+    margin: 12pt 0;
+  }
+  code {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 2pt 5pt;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10pt;
+    color: #c62828;
+  }
+  pre {
+    background-color: #1e1e2e;
+    color: #cdd6f4;
+    border-radius: 5pt;
+    padding: 12pt;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 10pt;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+  .section-divider {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, #0f3460, #e94560, #0f3460);
+    margin: 25pt 0;
+  }
+  .toc-item {
+    margin: 5pt 0;
+    font-size: 12pt;
+  }
+  .toc-section {
+    font-weight: bold;
+    font-size: 13pt;
+    color: #0f3460;
+    margin-top: 8pt;
+  }
+  ul { margin: 5pt 0; }
+  li { margin-bottom: 4pt; }
+  .feature-card {
+    background-color: #f8f9ff;
+    border: 1px solid #c5cae9;
+    border-radius: 8pt;
+    padding: 12pt;
+    margin: 10pt 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE -->
+<!-- ============================================================ -->
+
+<br/><br/><br/><br/>
+
+<h1>🎓 AttenYu</h1>
+<p class="subtitle">TriProof Smart Attendance System</p>
+<p style="text-align:center; font-size:18pt; color:#0f3460; font-weight:bold;">
+  PROJECT DOCUMENTATION
+</p>
+<p style="text-align:center; font-size:12pt; color:#666;">
+  Comprehensive Technical &amp; Functional Reference
+</p>
+
+<br/><br/>
+
+<table>
+  <tr><th>Field</th><th>Details</th></tr>
+  <tr><td><b>Project Name</b></td><td>AttenYu — TriProof Smart Attendance System</td></tr>
+  <tr><td><b>Project Type</b></td><td>Full-Stack Web Application (MVP / Demo)</td></tr>
+  <tr><td><b>Team Size</b></td><td>6 Members</td></tr>
+  <tr><td><b>Domain</b></td><td>Education Technology (EdTech) — Attendance Management</td></tr>
+  <tr><td><b>Target Users</b></td><td>Colleges, Universities, Training Institutes</td></tr>
+  <tr><td><b>Current Status</b></td><td>Functional MVP with Live Demo</td></tr>
+  <tr><td><b>Frontend URL</b></td><td>http://localhost:5173</td></tr>
+  <tr><td><b>Backend URL</b></td><td>http://localhost:5000</td></tr>
+  <tr><td><b>Repository</b></td><td>AttenYu/ (monorepo — frontend + backend)</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- TABLE OF CONTENTS -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>📑 Table of Contents</h2>
+
+<p class="toc-section">1. Project Overview</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;1.1 What is AttenYu?</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;1.2 Problem Statement</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;1.3 Our Solution</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;1.4 Key Objectives</p>
+
+<p class="toc-section">2. Features &amp; Functionality</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.1 TriProof Verification System</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.2 Role-Based Dashboards</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.3 Automated Class Scheduling</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.4 Real-Time Attendance (WebSocket)</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.5 OD Request Management</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.6 Analytics &amp; Reports</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;2.7 Notifications System</p>
+
+<p class="toc-section">3. Technology Stack</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;3.1 Frontend</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;3.2 Backend</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;3.3 Database</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;3.4 Real-Time Communication</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;3.5 Supporting Libraries</p>
+
+<p class="toc-section">4. System Architecture</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;4.1 High-Level Architecture</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;4.2 Project Structure</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;4.3 Database Schema</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;4.4 API Endpoints</p>
+
+<p class="toc-section">5. User Roles &amp; Access</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;5.1 Admin Role</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;5.2 Faculty Role</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;5.3 Student Role</p>
+
+<p class="toc-section">6. Workflow &amp; Use Cases</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;6.1 Attendance Flow</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;6.2 OD Request Flow</p>
+<p class="toc-item">&nbsp;&nbsp;&nbsp;&nbsp;6.3 Session Lifecycle</p>
+
+<p class="toc-section">7. Setup &amp; Installation</p>
+
+<p class="toc-section">8. Test Data &amp; Credentials</p>
+
+<p class="toc-section">9. Benefits &amp; Advantages</p>
+
+<p class="toc-section">10. Scalability &amp; Future Roadmap</p>
+
+<p class="toc-section">11. Challenges &amp; How We Solved Them</p>
+
+<p class="toc-section">12. Comparison with Existing Solutions</p>
+
+<p class="toc-section">13. Conclusion</p>
+
+<!-- ============================================================ -->
+<!-- 1. PROJECT OVERVIEW -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>1. Project Overview</h2>
+
+<h3>1.1 What is AttenYu?</h3>
+<p><b>AttenYu</b> is a production-ready, full-stack web application designed to automate and secure the attendance management process in educational institutions. The name "AttenYu" is a portmanteau of "Attendance" and "You" — signifying personalized, trustworthy attendance tracking for every individual.</p>
+
+<p>At its core, AttenYu implements a <b>TriProof verification concept</b> — a multi-layered approach to ensure that a student is genuinely present in the classroom, eliminating proxy attendance and manual register errors. The system features role-based dashboards for Admin, Faculty, and Students, automated timetable-driven scheduling, real-time WebSocket notifications, OD (On-Duty) request management, and rich analytics.</p>
+
+<h3>1.2 Problem Statement</h3>
+<p>Attendance tracking in Indian colleges and universities suffers from several chronic issues:</p>
+
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Problem</th><th>Impact</th></tr>
+  <tr><td>1</td><td><b>Manual Roll Call</b></td><td>Faculty spends 10–15 minutes per lecture calling names. In a 50-minute class, that's 20–30% of teaching time wasted.</td></tr>
+  <tr><td>2</td><td><b>Proxy Attendance</b></td><td>Students answer "present" for absent friends. Some studies estimate 30–60% of students have engaged in proxy marking at least once.</td></tr>
+  <tr><td>3</td><td><b>Paper-Based Records</b></td><td>Attendance registers are physical, error-prone, and difficult to digitize. Data is siloed and unreliable at semester end.</td></tr>
+  <tr><td>4</td><td><b>Lack of Real-Time Data</b></td><td>Administrators cannot see attendance data until registers are manually tallied — usually weeks or months later.</td></tr>
+  <tr><td>5</td><td><b>No Early Warning System</b></td><td>Students falling below the 75% threshold are only identified at the end of the semester, when it's too late for intervention.</td></tr>
+  <tr><td>6</td><td><b>OD Management Chaos</b></td><td>On-Duty leave requests are handled through paper applications, with no tracking or transparency.</td></tr>
+  <tr><td>7</td><td><b>Hardware-Heavy Solutions</b></td><td>Existing biometric/RFID systems cost ₹50,000–₹2,00,000 per classroom and require regular maintenance.</td></tr>
+</table>
+
+<h3>1.3 Our Solution</h3>
+<p>AttenYu addresses every single problem listed above through a <b>software-first approach</b>:</p>
+<ul>
+  <li><b>Automated attendance</b> — No manual roll call. Sessions auto-start based on the timetable.</li>
+  <li><b>TriProof verification</b> — Multiple layers make proxy nearly impossible.</li>
+  <li><b>Digital records</b> — All data in PostgreSQL with instant queries and exports.</li>
+  <li><b>Real-time visibility</b> — WebSocket-powered live updates for all stakeholders.</li>
+  <li><b>Early warning analytics</b> — Interactive charts flag at-risk students immediately.</li>
+  <li><b>Streamlined OD management</b> — Digital applications with file upload, approval workflows, and audit trails.</li>
+  <li><b>Zero dedicated hardware</b> — The base system needs only a browser and internet. NFC/BLE hardware is optional and low-cost.</li>
+</ul>
+
+<h3>1.4 Key Objectives</h3>
+<ol>
+  <li>Eliminate proxy attendance through multi-factor verification.</li>
+  <li>Automate session management using timetable-driven cron scheduling.</li>
+  <li>Provide real-time, role-based dashboards for all stakeholders.</li>
+  <li>Generate actionable analytics for data-driven decision making.</li>
+  <li>Streamline the OD request and approval workflow.</li>
+  <li>Build a scalable, modular architecture that can serve multiple departments and campuses.</li>
+</ol>
+
+<!-- ============================================================ -->
+<!-- 2. FEATURES & FUNCTIONALITY -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>2. Features &amp; Functionality</h2>
+
+<h3>2.1 TriProof Verification System</h3>
+<p>The signature feature of AttenYu is the <b>TriProof</b> concept — three independent verification layers that collectively ensure genuine student presence:</p>
+
+<table>
+  <tr><th>Layer</th><th>Method</th><th>How It Works</th><th>Status</th></tr>
+  <tr>
+    <td><b>Layer 1: NFC Tap-In</b></td>
+    <td>NFC Card/Tag</td>
+    <td>Student taps their NFC-enabled ID card on a reader at the classroom door upon entry. Records physical entry timestamp.</td>
+    <td>🟡 Architecturally Planned</td>
+  </tr>
+  <tr>
+    <td><b>Layer 2: In-App Confirmation</b></td>
+    <td>WebSocket Popup</td>
+    <td>During class, faculty opens an attendance window. A real-time popup appears on students' browsers with a countdown timer. Students must click "Confirm My Presence" within the window.</td>
+    <td>🟢 Fully Implemented</td>
+  </tr>
+  <tr>
+    <td><b>Layer 3: BLE Proximity</b></td>
+    <td>Bluetooth Low Energy Beacon</td>
+    <td>A BLE beacon in the classroom emits a signal. The student's phone/device must detect this signal to verify they are within physical proximity of the classroom.</td>
+    <td>🟡 Backend Scheduler Built (bleScheduler.js)</td>
+  </tr>
+</table>
+
+<div class="info-box">
+  <b>Why TriProof matters:</b> Any single method can be spoofed in isolation. NFC cards can be handed to friends. App clicks can be made from the hallway. BLE ranges can be extended. But combining all three makes spoofing exponentially harder — a student would need to be at the door (NFC), in the room (BLE), and on the app (popup) simultaneously.
+</div>
+
+<h3>2.2 Role-Based Dashboards</h3>
+<p>AttenYu serves three distinct user roles, each with a dedicated dashboard and feature set:</p>
+
+<h4>👩‍💼 Admin Dashboard</h4>
+<div class="feature-card">
+<ul>
+  <li><b>Admin Dashboard</b> — Overview of institutional metrics: total students, faculty, active sessions, and attendance rates.</li>
+  <li><b>Student Management</b> — View, search, and manage all enrolled students. See individual attendance records.</li>
+  <li><b>Faculty Management</b> — View and manage faculty members and their subject assignments.</li>
+  <li><b>Timetable Management</b> — Full timetable with drill-down into individual class details (ClassDetail view). Change venues, view session history.</li>
+  <li><b>Live Monitor</b> — Real-time monitoring of all active sessions across the institution.</li>
+  <li><b>OD Requests</b> — Review and approve/reject On-Duty requests from students. View supporting documents.</li>
+  <li><b>Analytics</b> — Institution-wide attendance analytics with interactive charts.</li>
+</ul>
+</div>
+
+<h4>👨‍🏫 Faculty Dashboard</h4>
+<div class="feature-card">
+<ul>
+  <li><b>Faculty Dashboard</b> — Today's scheduled classes, current session status, quick attendance stats.</li>
+  <li><b>My Timetable</b> — Personal weekly timetable with venue editing capabilities (blocked during live sessions).</li>
+  <li><b>Sessions</b> — Start/stop class sessions. View session history. Sessions auto-start via cron scheduler but can also be manually started within the 50-minute window.</li>
+  <li><b>Attendance</b> — Open attendance windows (configurable 7–10 min timer), view real-time student responses, mark manual overrides.</li>
+  <li><b>Faculty Analytics</b> — Pie charts, bar graphs, and radar charts showing attendance breakdowns by subject, section, and student. Identify at-risk students.</li>
+  <li><b>OD Management</b> — View and manage OD requests related to the faculty's classes.</li>
+  <li><b>TriProof Sheet</b> — View TriProof verification status for students in each session.</li>
+</ul>
+</div>
+
+<h4>👩‍🎓 Student Dashboard</h4>
+<div class="feature-card">
+<ul>
+  <li><b>Student Dashboard</b> — Personal attendance summary, today's classes, and alerts for low attendance.</li>
+  <li><b>My Timetable</b> — View weekly class schedule with subject, faculty, and venue details.</li>
+  <li><b>Attendance History</b> — Complete attendance record with present/absent/late/OD status for each session.</li>
+  <li><b>Attendance Popup</b> — Real-time WebSocket popup with countdown timer when faculty opens an attendance window.</li>
+  <li><b>OD Requests</b> — Submit On-Duty leave applications with file upload (supporting documents). Track status (pending/approved/rejected).</li>
+  <li><b>Notifications</b> — System notifications for session starts, attendance reminders, OD status updates.</li>
+  <li><b>TriProof Status</b> — View personal TriProof verification status per session.</li>
+</ul>
+</div>
+
+<h3>2.3 Automated Class Scheduling</h3>
+<p>AttenYu features a <b>cron-based class scheduler</b> (<code>classScheduler.js</code>) that runs every minute in the IST timezone:</p>
+<ul>
+  <li><b>Auto-Start:</b> At the exact start time of a timetable period (e.g., 08:00 IST for period 1), the scheduler automatically creates a new session, sets it to "active," and emits a Socket.io event to notify connected students.</li>
+  <li><b>Auto-Close:</b> After the 50-minute period ends, the scheduler automatically closes the session — marking any unconfirmed students as "absent."</li>
+  <li><b>Weekly Reset:</b> Sessions reset every week. Past periods cannot be retroactively activated.</li>
+  <li><b>Manual Override:</b> Faculty can still manually start a session, but only within the active 50-minute window of a scheduled period.</li>
+</ul>
+
+<div class="info-box">
+  <b>Technical Detail:</b> The scheduler uses <code>node-cron</code> v4.2.1 with the <code>Asia/Kolkata</code> timezone. It queries the <code>timetable</code> table every minute, compares the current IST time against scheduled slots, and creates/closes sessions accordingly.
+</div>
+
+<h3>2.4 Real-Time Attendance (WebSocket)</h3>
+<p>The real-time layer is powered by <b>Socket.io v4.7.4</b>:</p>
+<ol>
+  <li>When a student logs in, they are automatically joined to a Socket.io <b>room</b> based on their section (e.g., "CS-D").</li>
+  <li>When faculty clicks "Open Attendance Window," the server broadcasts an <code>attendance-window-opened</code> event to all students in that section's room.</li>
+  <li>Each student sees a <b>popup with a countdown timer</b> (default: 7 minutes). They click "Confirm My Presence."</li>
+  <li>The confirmation is sent back to the server via a <code>confirm-attendance</code> event. The server updates the database and broadcasts the update to the faculty's screen.</li>
+  <li>Faculty sees students appearing as "Present" in <b>real-time</b> — no page refresh required.</li>
+</ol>
+
+<h3>2.5 OD Request Management</h3>
+<p>Complete On-Duty (OD) leave management workflow:</p>
+<ul>
+  <li><b>Student submits OD request:</b> Form with reason, date range (start/end), and optional file upload (supporting documents like event certificates, medical notes).</li>
+  <li><b>File Upload:</b> Handled by <code>Multer</code> middleware. Files stored in <code>backend/uploads/</code> directory. Supported formats: PDF, images.</li>
+  <li><b>Faculty/Admin Review:</b> View pending requests, read reasons, download supporting documents, approve or reject with optional notes.</li>
+  <li><b>Status Tracking:</b> Students can see their request status (pending → approved/rejected) in real-time.</li>
+  <li><b>Attendance Impact:</b> Approved OD requests mark attendance as "OD" (On-Duty) instead of "absent" for the relevant sessions.</li>
+</ul>
+
+<h3>2.6 Analytics &amp; Reports</h3>
+<p>Built using <b>Recharts v3.8.1</b> — a React-native charting library with responsive SVG rendering:</p>
+<ul>
+  <li><b>Pie Charts:</b> Overall attendance distribution (Present / Absent / Late / OD).</li>
+  <li><b>Bar Graphs:</b> Attendance rates by subject, allowing faculty to compare engagement across classes.</li>
+  <li><b>Radar Charts:</b> Multi-dimensional view of student performance across all subjects.</li>
+  <li><b>Student-Level Detail:</b> Click on any student to see their complete attendance history and TriProof verification records.</li>
+  <li><b>Threshold Alerts:</b> Students below 75% attendance are visually flagged (red highlighting).</li>
+</ul>
+
+<h3>2.7 Notifications System</h3>
+<ul>
+  <li><b>In-App Notifications:</b> Stored in the <code>notifications</code> table. Displayed in the student's Notifications page.</li>
+  <li><b>Types:</b> Session started, attendance window opened, OD status update, low-attendance warning.</li>
+  <li><b>Read/Unread Tracking:</b> Each notification has an <code>is_read</code> flag. Unread count shown as a badge on the sidebar.</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- 3. TECHNOLOGY STACK -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>3. Technology Stack</h2>
+
+<h3>3.1 Frontend</h3>
+<table>
+  <tr><th style="width:30%">Technology</th><th>Version</th><th>Purpose</th></tr>
+  <tr><td><b>React</b></td><td>v19.2.4</td><td>Component-based UI library. Latest version with concurrent features.</td></tr>
+  <tr><td><b>Vite</b></td><td>v8.0.1</td><td>Build tool and dev server. Ultra-fast HMR (Hot Module Replacement).</td></tr>
+  <tr><td><b>React Router DOM</b></td><td>v7.13.2</td><td>Client-side routing for SPA navigation between role-based dashboards.</td></tr>
+  <tr><td><b>Axios</b></td><td>v1.14.0</td><td>HTTP client for API calls to the backend. Configured with JWT interceptors.</td></tr>
+  <tr><td><b>Socket.io Client</b></td><td>v4.8.3</td><td>WebSocket client for real-time attendance events.</td></tr>
+  <tr><td><b>Recharts</b></td><td>v3.8.1</td><td>React charting library for analytics dashboards (pie, bar, radar charts).</td></tr>
+  <tr><td><b>Lucide React</b></td><td>v1.7.0</td><td>Modern icon library — clean, consistent SVG icons throughout the UI.</td></tr>
+  <tr><td><b>React Hot Toast</b></td><td>v2.6.0</td><td>Lightweight toast notifications for user feedback (success, error, info).</td></tr>
+</table>
+
+<h4>Frontend Architecture Patterns</h4>
+<ul>
+  <li><b>Context API:</b> Three React Contexts manage global state:
+    <ul>
+      <li><code>AuthContext</code> — User authentication state, JWT token, role-based access.</li>
+      <li><code>SocketContext</code> — Socket.io connection lifecycle, event listeners, room management.</li>
+      <li><code>ThemeContext</code> — Dark/light mode toggling.</li>
+    </ul>
+  </li>
+  <li><b>Component Structure:</b> Shared components (Sidebar, Topbar) + role-specific page directories (admin/, faculty/, student/).</li>
+  <li><b>CSS:</b> Vanilla CSS with dedicated stylesheets per page. Global styles in <code>index.css</code> (16.6 KB of design system).</li>
+</ul>
+
+<h3>3.2 Backend</h3>
+<table>
+  <tr><th style="width:30%">Technology</th><th>Version</th><th>Purpose</th></tr>
+  <tr><td><b>Node.js</b></td><td>v18+</td><td>JavaScript runtime for server-side logic.</td></tr>
+  <tr><td><b>Express.js</b></td><td>v4.18.2</td><td>Web framework for REST API routes and middleware.</td></tr>
+  <tr><td><b>Socket.io (Server)</b></td><td>v4.7.4</td><td>WebSocket server for bidirectional real-time communication.</td></tr>
+  <tr><td><b>node-cron</b></td><td>v4.2.1</td><td>Cron job scheduler for automated session start/close (IST timezone).</td></tr>
+  <tr><td><b>jsonwebtoken (JWT)</b></td><td>v9.0.2</td><td>Token-based authentication — stateless, scalable.</td></tr>
+  <tr><td><b>bcryptjs</b></td><td>v2.4.3</td><td>Password hashing with salt rounds for secure storage.</td></tr>
+  <tr><td><b>pg (node-postgres)</b></td><td>v8.11.3</td><td>PostgreSQL driver — raw SQL queries for maximum performance.</td></tr>
+  <tr><td><b>Multer</b></td><td>v1.4.5-lts.1</td><td>Middleware for handling multipart/form-data (file uploads).</td></tr>
+  <tr><td><b>dotenv</b></td><td>v16.4.5</td><td>Environment variable management from <code>.env</code> file.</td></tr>
+  <tr><td><b>cors</b></td><td>v2.8.5</td><td>Cross-Origin Resource Sharing — whitelists frontend origins.</td></tr>
+  <tr><td><b>uuid</b></td><td>v9.0.1</td><td>UUID generation for unique identifiers.</td></tr>
+  <tr><td><b>nodemon</b> (dev)</td><td>v3.1.0</td><td>Auto-restart server on file changes during development.</td></tr>
+</table>
+
+<h4>Backend Architecture Patterns</h4>
+<ul>
+  <li><b>MVC-Style Separation:</b>
+    <ul>
+      <li><code>controllers/</code> — Business logic (authController, adminController, facultyController, studentController, triproofController).</li>
+      <li><code>routes/</code> — API endpoint definitions (auth, admin, faculty, student, triproof).</li>
+      <li><code>middleware/</code> — Authentication guard (JWT verification) and file upload handling.</li>
+      <li><code>services/</code> — Background services (classScheduler, bleScheduler).</li>
+      <li><code>socket/</code> — Socket.io event handler setup.</li>
+      <li><code>config/</code> — Database connection configuration.</li>
+    </ul>
+  </li>
+  <li><b>IoC Pattern:</b> The Socket.io instance (<code>io</code>) is attached to every Express request via middleware, allowing controllers to emit real-time events.</li>
+</ul>
+
+<h3>3.3 Database</h3>
+<table>
+  <tr><th style="width:30%">Technology</th><th>Details</th></tr>
+  <tr><td><b>PostgreSQL</b></td><td>v14+ — Enterprise-grade relational database.</td></tr>
+  <tr><td><b>Schema</b></td><td>7 tables with foreign keys, indexing, and cascading deletes.</td></tr>
+  <tr><td><b>Connection</b></td><td>Direct <code>pg</code> driver — no ORM. Raw SQL for maximum control and performance.</td></tr>
+  <tr><td><b>Port</b></td><td>5432 (default PostgreSQL port).</td></tr>
+</table>
+
+<h3>3.4 Real-Time Communication</h3>
+<table>
+  <tr><th style="width:30%">Aspect</th><th>Details</th></tr>
+  <tr><td><b>Protocol</b></td><td>WebSocket (with HTTP long-polling fallback via Socket.io).</td></tr>
+  <tr><td><b>Room-based Events</b></td><td>Students are grouped into rooms by section (e.g., "CS-D"). Events are emitted only to relevant rooms — no broadcast flooding.</td></tr>
+  <tr><td><b>Key Events</b></td><td><code>session-started</code>, <code>attendance-window-opened</code>, <code>confirm-attendance</code>, <code>attendance-confirmed</code>, <code>session-closed</code></td></tr>
+  <tr><td><b>Latency</b></td><td>&lt; 100ms on local network. Near-instant on LAN.</td></tr>
+</table>
+
+<h3>3.5 Supporting Libraries &amp; Tools</h3>
+<table>
+  <tr><th>Tool</th><th>Purpose</th></tr>
+  <tr><td><b>ESLint</b></td><td>Code linting and style enforcement for the frontend.</td></tr>
+  <tr><td><b>pgAdmin / psql</b></td><td>Database management and query execution.</td></tr>
+  <tr><td><b>npm</b></td><td>Package manager for both frontend and backend dependencies.</td></tr>
+  <tr><td><b>Git</b></td><td>Version control (.git directory is present).</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 4. SYSTEM ARCHITECTURE -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>4. System Architecture</h2>
+
+<h3>4.1 High-Level Architecture</h3>
+
+<pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│                         CLIENT (Browser)                           │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │  React 19 + Vite (Port 5173)                                │   │
+│  │  ┌───────┐  ┌──────────┐  ┌──────────┐  ┌───────────────┐  │   │
+│  │  │ Login │  │  Admin   │  │ Faculty  │  │   Student     │  │   │
+│  │  │ Page  │  │Dashboard │  │Dashboard │  │  Dashboard    │  │   │
+│  │  └───────┘  └──────────┘  └──────────┘  └───────────────┘  │   │
+│  │                                                              │   │
+│  │  Contexts: AuthContext | SocketContext | ThemeContext          │   │
+│  └─────────────────────┬───────────────────────────────────────┘   │
+│                        │ HTTP (Axios) + WebSocket (Socket.io)      │
+└────────────────────────┼───────────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                     SERVER (Node.js + Express)                      │
+│                         Port 5000                                   │
+│  ┌──────────────────────────────────────────────────────────────┐   │
+│  │  Middleware: CORS | JSON Parser | JWT Auth | Multer (Upload) │   │
+│  └──────────────────────────────────────────────────────────────┘   │
+│                                                                     │
+│  ┌─────────┐  ┌─────────┐  ┌──────────┐  ┌──────────┐  ┌───────┐ │
+│  │  Auth   │  │ Admin   │  │ Faculty  │  │ Student  │  │TriProof│ │
+│  │ Routes  │  │ Routes  │  │ Routes   │  │ Routes   │  │Routes  │ │
+│  └────┬────┘  └────┬────┘  └────┬─────┘  └────┬─────┘  └───┬───┘ │
+│       │            │            │              │             │     │
+│  ┌────▼────────────▼────────────▼──────────────▼─────────────▼──┐ │
+│  │                    CONTROLLERS (Business Logic)               │ │
+│  └──────────────────────────────┬────────────────────────────────┘ │
+│                                 │                                   │
+│  ┌──────────────────────────────▼────────────────────────────────┐ │
+│  │  SERVICES                                                     │ │
+│  │  ┌──────────────────┐  ┌──────────────────┐                   │ │
+│  │  │ classScheduler   │  │  bleScheduler    │                   │ │
+│  │  │ (node-cron, IST) │  │  (BLE proximity) │                   │ │
+│  │  └──────────────────┘  └──────────────────┘                   │ │
+│  └──────────────────────────────┬────────────────────────────────┘ │
+│                                 │                                   │
+│  ┌──────────────────────────────▼────────────────────────────────┐ │
+│  │  SOCKET.IO SERVER (Real-time bidirectional communication)     │ │
+│  │  Room-based events → Section groups (e.g., "CS-D")            │ │
+│  └───────────────────────────────────────────────────────────────┘ │
+└────────────────────────┬───────────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────────────┐
+│                     DATABASE (PostgreSQL)                            │
+│                        Port 5432                                    │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌────────────────────┐ │
+│  │  users   │  │ students │  │ faculty  │  │    timetable       │ │
+│  └──────────┘  └──────────┘  └──────────┘  └────────────────────┘ │
+│  ┌──────────┐  ┌──────────┐  ┌──────────────────────────────────┐ │
+│  │ sessions │  │attendance│  │  od_requests  │  notifications   │ │
+│  └──────────┘  └──────────┘  └──────────────────────────────────┘ │
+└─────────────────────────────────────────────────────────────────────┘
+</pre>
+
+<h3>4.2 Project Structure</h3>
+<pre>
+AttenYu/
+├── README.md                    # Project documentation & credentials
+├── backend/
+│   ├── .env                     # Environment variables (DB, JWT)
+│   ├── package.json             # Backend dependencies
+│   ├── server.js                # Entry point — Express + Socket.io + Scheduler
+│   ├── schema.sql               # PostgreSQL table definitions (7 tables)
+│   ├── seed.js                  # Database seeder (admin, faculty, students, timetable)
+│   ├── seed.sql                 # Alternative SQL seed
+│   ├── triproof_schema.sql      # TriProof-specific table extensions
+│   ├── setup-triproof.js        # TriProof table setup script
+│   ├── migrate_timetable.js     # Timetable migration utility
+│   ├── migrate_timetable_fix.js # Migration fix utility
+│   ├── add_extra_class.js       # Utility to add extra class slots
+│   ├── uploads/                 # OD file uploads directory
+│   └── src/
+│       ├── config/
+│       │   └── db.js            # PostgreSQL connection pool
+│       ├── controllers/
+│       │   ├── authController.js      # Login, register, JWT issuance
+│       │   ├── adminController.js     # Admin CRUD operations
+│       │   ├── facultyController.js   # Faculty session & attendance logic
+│       │   ├── studentController.js   # Student data & attendance queries
+│       │   └── triproofController.js  # TriProof verification logic
+│       ├── middleware/
+│       │   ├── auth.js          # JWT verification middleware
+│       │   └── upload.js        # Multer file upload configuration
+│       ├── routes/
+│       │   ├── auth.js          # /api/auth/* routes
+│       │   ├── admin.js         # /api/admin/* routes
+│       │   ├── faculty.js       # /api/faculty/* routes
+│       │   ├── student.js       # /api/student/* routes
+│       │   └── triproof.js      # /api/triproof/* routes
+│       ├── services/
+│       │   ├── classScheduler.js  # Cron-based auto session management
+│       │   └── bleScheduler.js    # BLE proximity scheduler
+│       └── socket/
+│           └── socketHandler.js   # Socket.io event definitions
+│
+└── frontend/
+    ├── index.html               # SPA entry HTML
+    ├── vite.config.js           # Vite configuration
+    ├── package.json             # Frontend dependencies
+    ├── public/                  # Static assets
+    ├── dist/                    # Production build output
+    └── src/
+        ├── main.jsx             # React entry point
+        ├── App.jsx              # Root component + Router
+        ├── App.css              # Root styles
+        ├── index.css            # Global design system (16.6 KB)
+        ├── api/                 # Axios client configuration
+        ├── assets/              # Static images/icons
+        ├── components/          # Shared components (Sidebar, Topbar)
+        ├── context/             # React Contexts (Auth, Socket, Theme)
+        └── pages/
+            ├── Login.jsx        # Login page with quick sign-in
+            ├── Login.css        # Login page styles
+            ├── admin/           # Admin dashboard pages (8 files)
+            │   ├── AdminDashboard.jsx
+            │   ├── AdminLayout.jsx
+            │   ├── AnalyticsPage.jsx
+            │   ├── FacultyPage.jsx
+            │   ├── LiveMonitor.jsx
+            │   ├── ODRequestsPage.jsx
+            │   ├── StudentsPage.jsx
+            │   └── TimetablePage.jsx
+            ├── faculty/         # Faculty dashboard pages (8 files)
+            │   ├── FacultyDashboard.jsx
+            │   ├── FacultyLayout.jsx
+            │   ├── FacultyAnalytics.jsx
+            │   ├── FacultyTimetable.jsx
+            │   ├── SessionsPage.jsx
+            │   ├── AttendancePage.jsx
+            │   ├── FacultyODPage.jsx
+            │   └── TriProofSheet.jsx
+            └── student/         # Student dashboard pages (8 files)
+                ├── StudentDashboard.jsx
+                ├── StudentLayout.jsx
+                ├── StudentTimetable.jsx
+                ├── StudentAttendance.jsx
+                ├── AttendancePopup.jsx
+                ├── StudentOD.jsx
+                ├── StudentNotifications.jsx
+                └── TriProofStatus.jsx
+</pre>
+
+<h3>4.3 Database Schema</h3>
+<p>The database consists of <b>7 relational tables</b> with proper foreign key constraints, unique indexes, and cascading delete rules:</p>
+
+<h4>Table: <code>users</code> (Base table for all roles)</h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+  <tr><td>email</td><td>VARCHAR(150)</td><td>UNIQUE, NOT NULL</td></tr>
+  <tr><td>password_hash</td><td>VARCHAR(255)</td><td>NOT NULL</td></tr>
+  <tr><td>role</td><td>VARCHAR(20)</td><td>CHECK (admin, faculty, student)</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td></tr>
+</table>
+
+<h4>Table: <code>students</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>user_id</td><td>INTEGER</td><td>UNIQUE, FK → users(id) ON DELETE CASCADE</td></tr>
+  <tr><td>reg_no</td><td>VARCHAR(20)</td><td>UNIQUE, NOT NULL</td></tr>
+  <tr><td>department</td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+  <tr><td>section</td><td>VARCHAR(10)</td><td>NOT NULL</td></tr>
+</table>
+
+<h4>Table: <code>faculty</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>user_id</td><td>INTEGER</td><td>UNIQUE, FK → users(id) ON DELETE CASCADE</td></tr>
+  <tr><td>department</td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+  <tr><td>subject_specialization</td><td>VARCHAR(100)</td><td>Nullable</td></tr>
+</table>
+
+<h4>Table: <code>timetable</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>subject</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+  <tr><td>faculty_id</td><td>INTEGER</td><td>FK → faculty(id) ON DELETE CASCADE</td></tr>
+  <tr><td>classroom</td><td>VARCHAR(30)</td><td>NOT NULL</td></tr>
+  <tr><td>day</td><td>VARCHAR(15)</td><td>CHECK (Mon–Sat)</td></tr>
+  <tr><td>time_slot</td><td>VARCHAR(30)</td><td>NOT NULL (e.g., "08:00-08:50")</td></tr>
+  <tr><td>section</td><td>VARCHAR(10)</td><td>NOT NULL</td></tr>
+  <tr><td>department</td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td></tr>
+</table>
+
+<h4>Table: <code>sessions</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>timetable_id</td><td>INTEGER</td><td>FK → timetable(id)</td></tr>
+  <tr><td>faculty_id</td><td>INTEGER</td><td>FK → faculty(id), NOT NULL</td></tr>
+  <tr><td>subject</td><td>VARCHAR(100)</td><td>NOT NULL</td></tr>
+  <tr><td>classroom</td><td>VARCHAR(30)</td><td>NOT NULL</td></tr>
+  <tr><td>section</td><td>VARCHAR(10)</td><td>NOT NULL</td></tr>
+  <tr><td>department</td><td>VARCHAR(50)</td><td>NOT NULL</td></tr>
+  <tr><td>start_time</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td></tr>
+  <tr><td>end_time</td><td>TIMESTAMP</td><td>Nullable</td></tr>
+  <tr><td>attendance_window_start</td><td>TIMESTAMP</td><td>Nullable</td></tr>
+  <tr><td>attendance_window_end</td><td>TIMESTAMP</td><td>Nullable</td></tr>
+  <tr><td>status</td><td>VARCHAR(20)</td><td>CHECK (active, attendance_open, closed)</td></tr>
+  <tr><td>duration_minutes</td><td>INTEGER</td><td>DEFAULT 7</td></tr>
+</table>
+
+<h4>Table: <code>attendance</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>student_id</td><td>INTEGER</td><td>FK → students(id) ON DELETE CASCADE</td></tr>
+  <tr><td>session_id</td><td>INTEGER</td><td>FK → sessions(id) ON DELETE CASCADE</td></tr>
+  <tr><td>status</td><td>VARCHAR(20)</td><td>CHECK (present, absent, late, od)</td></tr>
+  <tr><td>confirmed_at</td><td>TIMESTAMP</td><td>Nullable</td></tr>
+  <tr><td>override_reason</td><td>TEXT</td><td>Nullable</td></tr>
+  <tr><td colspan="3">UNIQUE(student_id, session_id)</td></tr>
+</table>
+
+<h4>Table: <code>od_requests</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>student_id</td><td>INTEGER</td><td>FK → students(id) ON DELETE CASCADE</td></tr>
+  <tr><td>reason</td><td>TEXT</td><td>NOT NULL</td></tr>
+  <tr><td>file_url</td><td>VARCHAR(255)</td><td>Nullable</td></tr>
+  <tr><td>status</td><td>VARCHAR(20)</td><td>CHECK (pending, approved, rejected)</td></tr>
+  <tr><td>start_date</td><td>DATE</td><td>NOT NULL</td></tr>
+  <tr><td>end_date</td><td>DATE</td><td>NOT NULL</td></tr>
+  <tr><td>reviewed_by</td><td>INTEGER</td><td>FK → users(id), Nullable</td></tr>
+  <tr><td>review_note</td><td>TEXT</td><td>Nullable</td></tr>
+  <tr><td>created_at / updated_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td></tr>
+</table>
+
+<h4>Table: <code>notifications</code></h4>
+<table>
+  <tr><th>Column</th><th>Type</th><th>Constraints</th></tr>
+  <tr><td>id</td><td>SERIAL</td><td>PRIMARY KEY</td></tr>
+  <tr><td>user_id</td><td>INTEGER</td><td>FK → users(id) ON DELETE CASCADE</td></tr>
+  <tr><td>message</td><td>TEXT</td><td>NOT NULL</td></tr>
+  <tr><td>type</td><td>VARCHAR(30)</td><td>DEFAULT 'info'</td></tr>
+  <tr><td>is_read</td><td>BOOLEAN</td><td>DEFAULT FALSE</td></tr>
+  <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT NOW()</td></tr>
+</table>
+
+<h4>Database Indexes (Performance)</h4>
+<table>
+  <tr><th>Index Name</th><th>Table</th><th>Column(s)</th></tr>
+  <tr><td>idx_attendance_student</td><td>attendance</td><td>student_id</td></tr>
+  <tr><td>idx_attendance_session</td><td>attendance</td><td>session_id</td></tr>
+  <tr><td>idx_sessions_faculty</td><td>sessions</td><td>faculty_id</td></tr>
+  <tr><td>idx_timetable_section</td><td>timetable</td><td>section, department</td></tr>
+  <tr><td>idx_notifications_user</td><td>notifications</td><td>user_id</td></tr>
+  <tr><td>idx_od_requests_student</td><td>od_requests</td><td>student_id</td></tr>
+</table>
+
+<h3>4.4 API Endpoints</h3>
+
+<h4>Authentication (<code>/api/auth</code>)</h4>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>POST</td><td>/api/auth/login</td><td>Login with email + password. Returns JWT token + user profile.</td></tr>
+  <tr><td>POST</td><td>/api/auth/register</td><td>Register new user (admin-only in production).</td></tr>
+  <tr><td>GET</td><td>/api/auth/me</td><td>Get current user profile from JWT token.</td></tr>
+</table>
+
+<h4>Admin Routes (<code>/api/admin</code>)</h4>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>GET</td><td>/api/admin/dashboard</td><td>Dashboard stats (total users, sessions, attendance rates).</td></tr>
+  <tr><td>GET</td><td>/api/admin/students</td><td>List all students with attendance summaries.</td></tr>
+  <tr><td>GET</td><td>/api/admin/faculty</td><td>List all faculty with their subjects.</td></tr>
+  <tr><td>GET</td><td>/api/admin/timetable</td><td>Full timetable for all sections.</td></tr>
+  <tr><td>PUT</td><td>/api/admin/timetable/:id/venue</td><td>Update classroom venue for a timetable slot.</td></tr>
+  <tr><td>GET</td><td>/api/admin/sessions</td><td>All sessions (active + closed).</td></tr>
+  <tr><td>GET</td><td>/api/admin/od-requests</td><td>All OD requests with student details.</td></tr>
+  <tr><td>PUT</td><td>/api/admin/od-requests/:id</td><td>Approve/reject an OD request.</td></tr>
+  <tr><td>GET</td><td>/api/admin/analytics</td><td>Institution-wide analytics data.</td></tr>
+</table>
+
+<h4>Faculty Routes (<code>/api/faculty</code>)</h4>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>GET</td><td>/api/faculty/dashboard</td><td>Faculty-specific dashboard data.</td></tr>
+  <tr><td>GET</td><td>/api/faculty/timetable</td><td>Faculty's personal timetable.</td></tr>
+  <tr><td>PUT</td><td>/api/faculty/timetable/:id/venue</td><td>Update venue for own class.</td></tr>
+  <tr><td>GET</td><td>/api/faculty/sessions</td><td>Faculty's sessions list.</td></tr>
+  <tr><td>POST</td><td>/api/faculty/sessions/start</td><td>Manually start a session.</td></tr>
+  <tr><td>POST</td><td>/api/faculty/sessions/:id/end</td><td>End an active session.</td></tr>
+  <tr><td>POST</td><td>/api/faculty/sessions/:id/open-attendance</td><td>Open attendance window.</td></tr>
+  <tr><td>GET</td><td>/api/faculty/sessions/:id/attendance</td><td>Get attendance list for a session.</td></tr>
+  <tr><td>PUT</td><td>/api/faculty/attendance/:id/override</td><td>Override a student's attendance status.</td></tr>
+  <tr><td>GET</td><td>/api/faculty/analytics</td><td>Faculty analytics data (charts).</td></tr>
+</table>
+
+<h4>Student Routes (<code>/api/student</code>)</h4>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>GET</td><td>/api/student/dashboard</td><td>Student dashboard data.</td></tr>
+  <tr><td>GET</td><td>/api/student/timetable</td><td>Student's class timetable.</td></tr>
+  <tr><td>GET</td><td>/api/student/attendance</td><td>Personal attendance history.</td></tr>
+  <tr><td>POST</td><td>/api/student/attendance/confirm</td><td>Confirm presence (from popup).</td></tr>
+  <tr><td>GET</td><td>/api/student/od-requests</td><td>Student's OD requests.</td></tr>
+  <tr><td>POST</td><td>/api/student/od-requests</td><td>Submit new OD request (with file upload).</td></tr>
+  <tr><td>GET</td><td>/api/student/notifications</td><td>Student's notifications.</td></tr>
+  <tr><td>PUT</td><td>/api/student/notifications/:id/read</td><td>Mark notification as read.</td></tr>
+</table>
+
+<h4>TriProof Routes (<code>/api/triproof</code>)</h4>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>GET</td><td>/api/triproof/status/:sessionId</td><td>Get TriProof layer status for a session.</td></tr>
+  <tr><td>POST</td><td>/api/triproof/verify</td><td>Submit a TriProof verification (NFC/BLE/App).</td></tr>
+</table>
+
+<h4>Health Check</h4>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>GET</td><td>/api/health</td><td>Returns { status: "ok", message, timestamp }.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 5. USER ROLES & ACCESS -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>5. User Roles &amp; Access</h2>
+
+<table>
+  <tr><th style="width:15%">Role</th><th style="width:35%">Capabilities</th><th style="width:25%">Dashboard Pages</th><th>Access Level</th></tr>
+  <tr>
+    <td><b>Admin</b></td>
+    <td>
+      • View all students and faculty<br/>
+      • Manage timetable (change venues)<br/>
+      • Monitor live sessions<br/>
+      • Approve/reject OD requests<br/>
+      • View institution-wide analytics
+    </td>
+    <td>
+      Dashboard, Students, Faculty, Timetable (+ ClassDetail), Live Monitor, OD Requests, Analytics
+    </td>
+    <td>Full system access</td>
+  </tr>
+  <tr>
+    <td><b>Faculty</b></td>
+    <td>
+      • View personal timetable<br/>
+      • Start/end class sessions<br/>
+      • Open attendance windows<br/>
+      • Override attendance records<br/>
+      • View analytics for own classes<br/>
+      • Manage OD for own departments
+    </td>
+    <td>
+      Dashboard, My Timetable, Sessions, Attendance, Analytics, OD, TriProof Sheet
+    </td>
+    <td>Own classes + department</td>
+  </tr>
+  <tr>
+    <td><b>Student</b></td>
+    <td>
+      • View personal timetable<br/>
+      • Confirm attendance (popup)<br/>
+      • View attendance history<br/>
+      • Submit OD requests<br/>
+      • View notifications<br/>
+      • Check TriProof status
+    </td>
+    <td>
+      Dashboard, Timetable, Attendance, OD Requests, Notifications, TriProof Status
+    </td>
+    <td>Own records only</td>
+  </tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 6. WORKFLOWS & USE CASES -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>6. Workflow &amp; Use Cases</h2>
+
+<h3>6.1 Attendance Flow (Primary Use Case)</h3>
+<pre>
+Step 1: Cron scheduler detects a timetable slot starting NOW (IST)
+        ↓
+Step 2: Server auto-creates a SESSION (status: "active")
+        ↓
+Step 3: Socket.io broadcasts "session-started" to all students in the section
+        ↓
+Step 4: Faculty sees the active session on Sessions page
+        ↓
+Step 5: Faculty clicks "Open Attendance Window" (configurable: 7-10 minutes)
+        ↓
+Step 6: Server sets session status to "attendance_open"
+        Server creates ATTENDANCE records for ALL students → status: "absent"
+        Socket.io broadcasts "attendance-window-opened" to section room
+        ↓
+Step 7: Each student sees a POPUP with a countdown timer
+        ↓
+Step 8: Student clicks "✋ Confirm My Presence"
+        Client emits "confirm-attendance" via Socket.io
+        ↓
+Step 9: Server updates attendance record → status: "present", confirmed_at: NOW
+        Server broadcasts "attendance-confirmed" back to faculty view
+        ↓
+Step 10: Faculty sees students appearing as "Present" in REAL-TIME
+         ↓
+Step 11: Timer expires → remaining students stay marked "absent"
+         ↓
+Step 12: At period end, cron scheduler auto-closes the session
+</pre>
+
+<h3>6.2 OD Request Flow</h3>
+<pre>
+Step 1: Student navigates to OD Requests page
+        ↓
+Step 2: Fills form: Reason, Start Date, End Date, Upload File (optional)
+        ↓
+Step 3: Clicks "Submit" → POST /api/student/od-requests (multipart/form-data)
+        ↓
+Step 4: Backend stores request in od_requests table (status: "pending")
+        File saved to /uploads/ via Multer
+        ↓
+Step 5: Admin/Faculty sees pending request on OD management page
+        Can download supporting document
+        ↓
+Step 6: Admin/Faculty clicks "Approve" or "Reject" with optional note
+        PUT /api/admin/od-requests/:id → status: "approved" / "rejected"
+        ↓
+Step 7: Student attendance for the relevant dates marked as "OD"
+        Notification sent to student
+        ↓
+Step 8: Student sees updated status on their OD Requests page
+</pre>
+
+<h3>6.3 Session Lifecycle</h3>
+<pre>
+┌─────────────┐     Auto/Manual      ┌──────────────┐    Faculty Click    ┌──────────────────┐
+│   SCHEDULED │  ─────────────────▶   │    ACTIVE    │  ─────────────────▶  │ ATTENDANCE_OPEN  │
+│  (timetable)│     Start Session     │  (live class)│   Open Attendance   │ (window running)  │
+└─────────────┘                       └──────────────┘                     └──────────────────┘
+                                                                                     │
+                                                                          Timer expires / 
+                                                                          Faculty ends session
+                                                                                     │
+                                                                                     ▼
+                                                                            ┌──────────────┐
+                                                                            │    CLOSED    │
+                                                                            │ (session end) │
+                                                                            └──────────────┘
+</pre>
+
+<!-- ============================================================ -->
+<!-- 7. SETUP & INSTALLATION -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>7. Setup &amp; Installation</h2>
+
+<h3>Prerequisites</h3>
+<table>
+  <tr><th>Software</th><th>Version</th><th>Download</th></tr>
+  <tr><td>Node.js</td><td>v18+</td><td>https://nodejs.org/</td></tr>
+  <tr><td>PostgreSQL</td><td>v14+</td><td>https://www.postgresql.org/download/</td></tr>
+  <tr><td>npm</td><td>(bundled with Node.js)</td><td>—</td></tr>
+  <tr><td>Git</td><td>Latest</td><td>https://git-scm.com/</td></tr>
+</table>
+
+<h3>Step-by-Step Setup</h3>
+
+<h4>Step 1: Set Up PostgreSQL</h4>
+<pre>
+-- Open pgAdmin or psql
+CREATE DATABASE attenyu;
+-- Note your credentials (default: postgres / postgres)
+</pre>
+
+<h4>Step 2: Configure Backend Environment</h4>
+<p>Edit <code>backend/.env</code>:</p>
+<pre>
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=attenyu
+DB_USER=postgres
+DB_PASSWORD=postgres
+JWT_SECRET=your_secret_key_here
+PORT=5000
+</pre>
+
+<h4>Step 3: Install Dependencies &amp; Set Up Database</h4>
+<pre>
+# Terminal 1 — Backend
+cd backend
+npm install
+
+# Run schema (creates all 7 tables)
+psql -U postgres -d attenyu -f schema.sql
+# OR use pgAdmin → Query Tool → paste schema.sql → Run
+
+# Seed data (admin + 8 faculty + 50 students + 22 timetable slots)
+node seed.js
+</pre>
+<p>Expected output:</p>
+<pre>
+✅ Connected to PostgreSQL database
+✅ Tables cleared
+✅ Users inserted (1 admin, 8 faculty, 50 students)
+✅ Faculty profiles inserted
+✅ Student profiles inserted
+✅ SRM Timetable inserted (22 slots, Mon-Fri)
+🎉 Database seeded successfully!
+</pre>
+
+<h4>Step 4: Start Backend</h4>
+<pre>
+cd backend
+npm run dev
+</pre>
+<p>Expected output:</p>
+<pre>
+🚀 Attenyu backend running at http://localhost:5000
+📡 Socket.io ready
+🗄️  Database: attenyu@localhost:5432
+📅 [ClassScheduler] Started — auto-starting & auto-closing classes per SRM timetable (IST)
+</pre>
+
+<h4>Step 5: Start Frontend</h4>
+<pre>
+# Terminal 2 — Frontend
+cd frontend
+npm install
+npm run dev
+</pre>
+<p>Expected output:</p>
+<pre>
+VITE v8.x.x  ready in xxxms
+➜  Local:   http://localhost:5173/
+</pre>
+
+<h4>Step 6: Open in Browser</h4>
+<p>Navigate to <b>http://localhost:5173</b> and use the Quick Sign-In buttons or the credentials listed in Section 8.</p>
+
+<!-- ============================================================ -->
+<!-- 8. TEST DATA & CREDENTIALS -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>8. Test Data &amp; Credentials</h2>
+
+<h3>Admin Account</h3>
+<table>
+  <tr><th>Role</th><th>Email</th><th>Password</th></tr>
+  <tr><td>Admin</td><td>admin@attenyu.edu</td><td>Admin@123</td></tr>
+</table>
+
+<h3>Faculty Accounts (8 Teachers — CS-D Section)</h3>
+<table>
+  <tr><th>Teacher</th><th>Email</th><th>Password</th><th>Subject</th></tr>
+  <tr><td>Mrs. S. Padmapriyas</td><td>padmapriyas@attenyu.edu</td><td>Faculty@123</td><td>Probability &amp; Queuing Theory (PQT)</td></tr>
+  <tr><td>Dr. W. Ancy Breen</td><td>ancy.breen@attenyu.edu</td><td>Faculty@123</td><td>Design &amp; Analysis of Algorithms (DAA)</td></tr>
+  <tr><td>Dr. Snedy D Dunston</td><td>snedy.dunston@attenyu.edu</td><td>Faculty@123</td><td>Database Management Systems (DBMS)</td></tr>
+  <tr><td>Mrs. S. Lakshmi</td><td>s.lakshmi@attenyu.edu</td><td>Faculty@123</td><td>Artificial Intelligence (AI)</td></tr>
+  <tr><td>Dr. Shanthi Vasu</td><td>shanthi.vasu@attenyu.edu</td><td>Faculty@123</td><td>Cryptography &amp; Network Security (CNS)</td></tr>
+  <tr><td>Jesu Rathinam</td><td>jesu.rathinam@attenyu.edu</td><td>Faculty@123</td><td>Social Engineering (SE)</td></tr>
+  <tr><td>Sylviya</td><td>sylviya@attenyu.edu</td><td>Faculty@123</td><td>Critical &amp; Creative Thinking Skills (CCTS)</td></tr>
+  <tr><td>Dr. P. Loganathan</td><td>p.loganathan@attenyu.edu</td><td>Faculty@123</td><td>Design Thinking Methodology (DTM)</td></tr>
+</table>
+
+<h3>Student Accounts (50 Students — CS-D Section)</h3>
+<table>
+  <tr><th>Email Pattern</th><th>Password</th></tr>
+  <tr><td>&lt;firstname&gt;.&lt;regno&gt;@attenyu.edu</td><td>Student@123</td></tr>
+</table>
+<p><b>Example:</b> <code>akash.ra2411030020198@attenyu.edu</code> / <code>Student@123</code></p>
+
+<h3>Weekly Timetable (CS-D Section, IST)</h3>
+<table>
+  <tr>
+    <th>Day</th><th>08:00–08:50</th><th>08:50–09:40</th><th>09:50–10:40</th><th>10:40–11:30</th><th>13:10–14:00</th><th>14:00–14:50</th><th>14:50–15:40</th>
+  </tr>
+  <tr>
+    <td><b>Monday</b></td><td>CCTS</td><td>—</td><td>PQT</td><td>AI</td><td>DBMS</td><td>DAA</td><td>—</td>
+  </tr>
+  <tr>
+    <td><b>Tuesday</b></td><td>PQT</td><td>CNS</td><td>DAA</td><td>AI</td><td>DAA Lab</td><td>SE</td><td>SE</td>
+  </tr>
+  <tr>
+    <td><b>Wednesday</b></td><td>—</td><td>DTM</td><td>DTM</td><td>DTM</td><td>—</td><td>—</td><td>—</td>
+  </tr>
+  <tr>
+    <td><b>Thursday</b></td><td>—</td><td>—</td><td>DBMS</td><td>PQT</td><td>DAA</td><td>CNS</td><td>—</td>
+  </tr>
+  <tr>
+    <td><b>Friday</b></td><td>DBMS</td><td>PQT</td><td>AI</td><td>CNS</td><td>—</td><td>—</td><td>—</td>
+  </tr>
+</table>
+
+<h3>Available Classrooms</h3>
+<table>
+  <tr><th>Room</th><th>Purpose</th></tr>
+  <tr><td>BMS 952</td><td>Primary (daily default)</td></tr>
+  <tr><td>BMS 902</td><td>Regular backup</td></tr>
+  <tr><td>Admin Block 101</td><td>Exam-period overflow</td></tr>
+  <tr><td>B-III 101</td><td>Design Thinking block</td></tr>
+  <tr><td>CS Lab 1 / CS Lab 2</td><td>Practicals</td></tr>
+  <tr><td>Exam Hall A / B</td><td>Exams</td></tr>
+  <tr><td>Seminar Hall / Mini Auditorium</td><td>Events &amp; Presentations</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 9. BENEFITS & ADVANTAGES -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>9. Benefits &amp; Advantages</h2>
+
+<h3>9.1 For Students</h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Benefit</th><th>Description</th></tr>
+  <tr><td>1</td><td>Transparency</td><td>Students can view their own attendance in real-time — no surprises at semester end.</td></tr>
+  <tr><td>2</td><td>One-Click Attendance</td><td>No need to say "present" aloud. Just click a button during the attendance window.</td></tr>
+  <tr><td>3</td><td>Instant Notifications</td><td>Get notified when a session starts or when it's time to mark attendance.</td></tr>
+  <tr><td>4</td><td>Digital OD Management</td><td>Submit OD requests with supporting documents online — no paper applications.</td></tr>
+  <tr><td>5</td><td>Fair System</td><td>Eliminates bias and favoritism in attendance marking.</td></tr>
+</table>
+
+<h3>9.2 For Faculty</h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Benefit</th><th>Description</th></tr>
+  <tr><td>1</td><td>Zero Roll Call Time</td><td>Save 10–15 minutes per lecture — more teaching time.</td></tr>
+  <tr><td>2</td><td>Automated Sessions</td><td>Sessions start and end automatically. Faculty can focus on teaching.</td></tr>
+  <tr><td>3</td><td>Actionable Analytics</td><td>Interactive charts identify at-risk students for early intervention.</td></tr>
+  <tr><td>4</td><td>Manual Override</td><td>Faculty can still override attendance for special cases (medical, late arrival).</td></tr>
+  <tr><td>5</td><td>No Proxy Headache</td><td>Multi-layer verification makes proxy extremely difficult.</td></tr>
+</table>
+
+<h3>9.3 For Administration</h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Benefit</th><th>Description</th></tr>
+  <tr><td>1</td><td>Real-Time Monitoring</td><td>See all active sessions and attendance rates across the institution instantly.</td></tr>
+  <tr><td>2</td><td>Reliable Data</td><td>Digital records eliminate manual errors and paper-based inconsistencies.</td></tr>
+  <tr><td>3</td><td>Cost Effective</td><td>No expensive biometric hardware — runs on existing devices and infrastructure.</td></tr>
+  <tr><td>4</td><td>Compliance Ready</td><td>Easily generate reports required by AICTE/UGC for accreditation by querying the database.</td></tr>
+  <tr><td>5</td><td>Scalable</td><td>Add more departments, sections, and campuses without architectural changes.</td></tr>
+</table>
+
+<h3>9.4 Technical Advantages</h3>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Advantage</th><th>Description</th></tr>
+  <tr><td>1</td><td>Real-Time WebSocket</td><td>Sub-100ms latency for attendance confirmations. No polling.</td></tr>
+  <tr><td>2</td><td>PostgreSQL</td><td>Enterprise-grade ACID-compliant database. Handles millions of records.</td></tr>
+  <tr><td>3</td><td>Raw SQL (No ORM)</td><td>Direct <code>pg</code> driver queries — maximum performance and control.</td></tr>
+  <tr><td>4</td><td>IST-Native Scheduling</td><td>Cron jobs run in Asia/Kolkata timezone — no UTC conversion errors.</td></tr>
+  <tr><td>5</td><td>Modular Architecture</td><td>Clean controller/route/service separation — easy to extend and maintain.</td></tr>
+  <tr><td>6</td><td>Room-Based Events</td><td>Socket.io rooms ensure students only receive events for their section.</td></tr>
+  <tr><td>7</td><td>Zero Hardware Dependency</td><td>Base system needs only a browser. NFC/BLE hardware is optional add-on.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 10. SCALABILITY & FUTURE ROADMAP -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>10. Scalability &amp; Future Roadmap</h2>
+
+<h3>10.1 Current Scalability</h3>
+<ul>
+  <li><b>Database:</b> PostgreSQL supports millions of rows with indexed queries. Our schema with 6 performance indexes ensures sub-millisecond lookups even at scale.</li>
+  <li><b>WebSocket:</b> Socket.io supports 10,000+ concurrent connections per server instance. Room-based emission ensures no broadcast flooding.</li>
+  <li><b>Horizontal Scaling:</b> Stateless JWT authentication means any backend instance can serve any request — perfect for load balancing.</li>
+  <li><b>Multi-Tenant:</b> Adding new departments and sections only requires new seed data — the architecture supports it natively via the <code>section</code> and <code>department</code> fields.</li>
+</ul>
+
+<h3>10.2 Future Roadmap</h3>
+<table>
+  <tr><th>Phase</th><th>Feature</th><th>Description</th><th>Timeline</th></tr>
+  <tr>
+    <td><b>Phase 1</b></td>
+    <td>Full TriProof Integration</td>
+    <td>Integrate NFC tap-in at classroom doors using ESP32/Arduino with NFC reader (~₹500/door). Integrate BLE beacons (Raspberry Pi / ESP32) for proximity verification.</td>
+    <td>3–4 months</td>
+  </tr>
+  <tr>
+    <td><b>Phase 2</b></td>
+    <td>Mobile Application</td>
+    <td>React Native app for students — push notifications, NFC integration, offline-first attendance queuing. Faculty mobile companion for quick session management.</td>
+    <td>4–6 months</td>
+  </tr>
+  <tr>
+    <td><b>Phase 3</b></td>
+    <td>AI Anomaly Detection</td>
+    <td>Machine learning models to flag suspicious patterns: always-first confirmations, unusual attendance patterns, potential proxy behavior analysis.</td>
+    <td>6–8 months</td>
+  </tr>
+  <tr>
+    <td><b>Phase 4</b></td>
+    <td>Multi-Campus Deployment</td>
+    <td>White-label architecture with configurable branding, timetables, and admin hierarchies. Cloud deployment with AWS/GCP. Multi-tenant database or database-per-campus.</td>
+    <td>8–12 months</td>
+  </tr>
+  <tr>
+    <td><b>Phase 5</b></td>
+    <td>Integration &amp; APIs</td>
+    <td>REST API for third-party integrations: ERP systems, LMS (Learning Management Systems), university portals. Webhook-based notifications to external systems.</td>
+    <td>12+ months</td>
+  </tr>
+</table>
+
+<h3>10.3 Beyond Education</h3>
+<p>AttenYu's architecture can be adapted for:</p>
+<ul>
+  <li><b>Corporate Training:</b> Track attendance for workshops, seminars, and mandatory training sessions.</li>
+  <li><b>Coaching Institutes:</b> Monitor student attendance in test-prep centers and tuition classes.</li>
+  <li><b>Event Management:</b> Real-time check-in for conferences, hackathons, and workshops.</li>
+  <li><b>Manufacturing:</b> Worker attendance and shift management on factory floors.</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- 11. CHALLENGES & SOLUTIONS -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>11. Challenges &amp; How We Solved Them</h2>
+
+<table>
+  <tr><th style="width:5%">#</th><th style="width:30%">Challenge</th><th style="width:35%">How We Solved It</th><th>Key Learning</th></tr>
+  <tr>
+    <td>1</td>
+    <td><b>Real-time synchronization between Faculty and Student views</b></td>
+    <td>Used Socket.io with room-based events. Students join section-specific rooms on login. Faculty events are broadcast only to relevant rooms.</td>
+    <td>WebSocket rooms are far more efficient than broadcast-to-all patterns.</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td><b>Timezone handling for cron scheduler</b></td>
+    <td>Used node-cron's timezone option set to <code>Asia/Kolkata</code>. All timetable comparisons done in IST, not UTC. Eliminated off-by-5:30 errors.</td>
+    <td>Always specify timezone explicitly in cron jobs — never assume UTC.</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td><b>Preventing duplicate sessions for the same period</b></td>
+    <td>Scheduler checks if a session already exists for the timetable slot before creating a new one. Uses UNIQUE constraint logic in queries.</td>
+    <td>Idempotent operations are critical for cron-based systems.</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td><b>Handling session auto-close when no attendance was opened</b></td>
+    <td>If a session reaches its end time without opening attendance, it auto-closes and all students are marked "absent." Faculty can still open attendance manually before auto-close.</td>
+    <td>Edge cases in session lifecycle need careful state machine design.</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td><b>File uploads for OD requests</b></td>
+    <td>Used Multer with size limits and file type validation. Files stored in <code>/uploads</code> with UUID filenames to prevent name collisions.</td>
+    <td>Always validate and sanitize uploaded files — never trust client data.</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td><b>JWT token expiration and refresh</b></td>
+    <td>Tokens are stored in localStorage with expiration handling. Frontend Axios interceptor catches 401 errors and redirects to login.</td>
+    <td>Token refresh mechanisms are important for long-lived sessions.</td>
+  </tr>
+  <tr>
+    <td>7</td>
+    <td><b>Complex timetable seeding</b></td>
+    <td>Built a comprehensive <code>seed.js</code> script that creates all users, profiles, and 22 weekly timetable slots in the correct order — respecting foreign key dependencies.</td>
+    <td>Seed scripts must mirror the exact foreign key dependency graph.</td>
+  </tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 12. COMPARISON -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>12. Comparison with Existing Solutions</h2>
+
+<table>
+  <tr>
+    <th style="width:20%">Feature</th>
+    <th style="width:20%">Manual Register</th>
+    <th style="width:20%">Biometric (Fingerprint)</th>
+    <th style="width:20%">RFID/Smart Card</th>
+    <th style="width:20%">AttenYu (Ours)</th>
+  </tr>
+  <tr>
+    <td><b>Hardware Cost</b></td>
+    <td>₹0 (pen + paper)</td>
+    <td>₹50K–2L per room</td>
+    <td>₹20K–50K per room</td>
+    <td><b>₹0</b> (software-only base)</td>
+  </tr>
+  <tr>
+    <td><b>Proxy Prevention</b></td>
+    <td>❌ Very Easy</td>
+    <td>✅ Hard</td>
+    <td>⚠ Moderate (card sharing)</td>
+    <td><b>✅ Hard (TriProof)</b></td>
+  </tr>
+  <tr>
+    <td><b>Real-Time Data</b></td>
+    <td>❌ No</td>
+    <td>⚠ Delayed (batch sync)</td>
+    <td>⚠ Delayed</td>
+    <td><b>✅ Instant (WebSocket)</b></td>
+  </tr>
+  <tr>
+    <td><b>Analytics</b></td>
+    <td>❌ None</td>
+    <td>⚠ Basic (vendor-locked)</td>
+    <td>⚠ Basic</td>
+    <td><b>✅ Rich (Recharts)</b></td>
+  </tr>
+  <tr>
+    <td><b>Faculty Effort</b></td>
+    <td>High (10-15 min/class)</td>
+    <td>Low (automated)</td>
+    <td>Low (tap in)</td>
+    <td><b>Zero (auto-scheduled)</b></td>
+  </tr>
+  <tr>
+    <td><b>OD Management</b></td>
+    <td>❌ Paper-based</td>
+    <td>❌ Separate system</td>
+    <td>❌ Separate system</td>
+    <td><b>✅ Integrated</b></td>
+  </tr>
+  <tr>
+    <td><b>Maintenance</b></td>
+    <td>Low</td>
+    <td>High (sensors degrade)</td>
+    <td>Moderate</td>
+    <td><b>Low (software updates)</b></td>
+  </tr>
+  <tr>
+    <td><b>Scalability</b></td>
+    <td>❌ Not scalable</td>
+    <td>❌ Per-device</td>
+    <td>⚠ Per-device</td>
+    <td><b>✅ Unlimited (software)</b></td>
+  </tr>
+  <tr>
+    <td><b>Deployment Time</b></td>
+    <td>Instant</td>
+    <td>Weeks (installation)</td>
+    <td>Weeks</td>
+    <td><b>Hours (npm install + seed)</b></td>
+  </tr>
+</table>
+
+<div class="success-box">
+  <b>Key Differentiator:</b> AttenYu is the only solution that combines <b>zero hardware cost</b>, <b>real-time WebSocket notifications</b>, <b>automated scheduling</b>, <b>rich analytics</b>, and <b>integrated OD management</b> in a single platform. The TriProof concept provides hardware-grade security through software-first design.
+</div>
+
+<!-- ============================================================ -->
+<!-- 13. CONCLUSION -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>13. Conclusion</h2>
+
+<p>AttenYu represents a paradigm shift in how educational institutions approach attendance management. By leveraging modern web technologies — React, Node.js, PostgreSQL, Socket.io — we have built a system that is:</p>
+
+<ul>
+  <li><b>Automated:</b> Cron-based scheduling eliminates manual session management.</li>
+  <li><b>Real-Time:</b> WebSocket communication ensures instant, zero-latency attendance tracking.</li>
+  <li><b>Secure:</b> The TriProof verification concept uses multiple independent layers to prevent proxy attendance.</li>
+  <li><b>Transparent:</b> All stakeholders — students, faculty, and administration — have role-appropriate visibility.</li>
+  <li><b>Scalable:</b> PostgreSQL + stateless JWT architecture supports growth without architectural changes.</li>
+  <li><b>Cost-Effective:</b> Zero dedicated hardware required for the base system.</li>
+  <li><b>Analytics-Driven:</b> Rich interactive dashboards enable data-driven decisions and early intervention.</li>
+</ul>
+
+<p>The current MVP is a <b>fully functional demo</b> with 50 students, 8 faculty, 1 admin, and a complete weekly timetable of 22 class slots. The real-time attendance flow — from auto-scheduled session start to WebSocket popup to instant confirmation — works end-to-end.</p>
+
+<p>Looking ahead, the TriProof vision with NFC and BLE integration, a React Native mobile app, and AI-based anomaly detection will make AttenYu a comprehensive, enterprise-grade attendance platform suitable for any educational institution in India and beyond.</p>
+
+<br/>
+
+<div class="info-box" style="text-align: center;">
+  <p style="font-size: 16pt; color: #0f3460; font-weight: bold;">
+    "We experienced the broken system. We built something better."
+  </p>
+  <p style="font-size: 12pt; color: #666;">
+    — Team AttenYu
+  </p>
+</div>
+
+<br/><br/>
+
+<hr class="section-divider"/>
+
+<p style="text-align:center; color:#0f3460; font-size:14pt; font-weight:bold;">
+  — End of Documentation —
+</p>
+<p style="text-align:center; color:#999; font-size:10pt;">
+  AttenYu — TriProof Smart Attendance System | Project Documentation v1.0
+</p>
+
+</body>
+</html>

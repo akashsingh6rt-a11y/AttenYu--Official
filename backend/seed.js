@@ -163,10 +163,12 @@ async function seed() {
       ('Artificial Intelligence (21CSC206T)',              4, $1, 'Tuesday',   '10:40-11:30', $2, $3),
       ('Design & Analysis of Algorithms Lab (21CSC204J)', 2, $1, 'Tuesday',   '13:10-14:00', $2, $3),
       ('Social Engineering (21PDH201T)',                   6, $1, 'Tuesday',   '14:00-14:50', $2, $3),
+      ('Social Engineering (21PDH201T)',                   6, $1, 'Tuesday',   '14:50-15:40', $2, $3),
+      ('Extra Class',                                      6, $1, 'Tuesday',   '15:40-16:00', $2, $3),
 
       -- WEDNESDAY
       ('Design Thinking Methodology (21DCS201P)',          8, 'B-III 101', 'Wednesday', '08:50-09:40', $2, $3),
-      ('Design & Analysis of Algorithms (21CSC204J)',      2, $1,          'Wednesday', '09:50-10:40', $2, $3),
+      ('Design Thinking Methodology (21DCS201P)',          8, 'B-III 101', 'Wednesday', '09:50-10:40', $2, $3),
       ('Design Thinking Methodology (21DCS201P)',          8, 'B-III 101', 'Wednesday', '10:40-11:30', $2, $3),
 
       -- THURSDAY

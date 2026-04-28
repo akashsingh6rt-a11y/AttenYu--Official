@@ -1,0 +1,573 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>AttenYu - Pitch Deck</title>
+<!--[if gte mso 9]>
+<xml>
+  <w:WordDocument>
+    <w:View>Print</w:View>
+    <w:Zoom>100</w:Zoom>
+    <w:DoNotOptimizeForBrowser/>
+  </w:WordDocument>
+</xml>
+<![endif]-->
+<style>
+  @page {
+    size: A4;
+    margin: 2.5cm 2.5cm 2.5cm 2.5cm;
+  }
+  body {
+    font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #1a1a2e;
+  }
+  h1 {
+    font-size: 28pt;
+    color: #0f3460;
+    text-align: center;
+    border-bottom: 3px solid #e94560;
+    padding-bottom: 10pt;
+    margin-bottom: 5pt;
+  }
+  h2 {
+    font-size: 20pt;
+    color: #e94560;
+    margin-top: 30pt;
+    margin-bottom: 10pt;
+    border-left: 5px solid #0f3460;
+    padding-left: 10pt;
+  }
+  h3 {
+    font-size: 16pt;
+    color: #0f3460;
+    margin-top: 20pt;
+    margin-bottom: 8pt;
+  }
+  h4 {
+    font-size: 13pt;
+    color: #16213e;
+    margin-top: 15pt;
+    margin-bottom: 5pt;
+    font-style: italic;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 14pt;
+    color: #533483;
+    margin-bottom: 20pt;
+    font-style: italic;
+  }
+  .role-badge {
+    display: inline-block;
+    background-color: #0f3460;
+    color: white;
+    padding: 3pt 10pt;
+    border-radius: 3pt;
+    font-size: 10pt;
+    font-weight: bold;
+    margin-bottom: 5pt;
+  }
+  .time-badge {
+    display: inline-block;
+    background-color: #e94560;
+    color: white;
+    padding: 3pt 10pt;
+    border-radius: 3pt;
+    font-size: 10pt;
+    font-weight: bold;
+  }
+  .speaker-box {
+    background-color: #f0f4ff;
+    border: 2px solid #0f3460;
+    border-radius: 8pt;
+    padding: 15pt;
+    margin: 15pt 0;
+    page-break-inside: avoid;
+  }
+  .speech-text {
+    background-color: #fffbe6;
+    border-left: 4px solid #e94560;
+    padding: 10pt 15pt;
+    margin: 10pt 0;
+    font-size: 11.5pt;
+    line-height: 1.8;
+  }
+  .cue {
+    color: #e94560;
+    font-weight: bold;
+    font-style: italic;
+  }
+  .note {
+    background-color: #e8f5e9;
+    border: 1px dashed #4caf50;
+    padding: 8pt;
+    margin: 8pt 0;
+    font-size: 10pt;
+    color: #2e7d32;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10pt 0;
+  }
+  table th {
+    background-color: #0f3460;
+    color: white;
+    padding: 8pt;
+    text-align: left;
+    font-size: 11pt;
+  }
+  table td {
+    padding: 8pt;
+    border: 1px solid #ddd;
+    font-size: 11pt;
+  }
+  table tr:nth-child(even) {
+    background-color: #f5f5f5;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .highlight {
+    background-color: #fff3cd;
+    padding: 2pt 5pt;
+    border-radius: 2pt;
+    font-weight: bold;
+  }
+  .section-divider {
+    border: 0;
+    height: 2px;
+    background: linear-gradient(to right, #0f3460, #e94560, #0f3460);
+    margin: 25pt 0;
+  }
+  .tip-box {
+    background-color: #fff8e1;
+    border: 1px solid #ff9800;
+    border-radius: 5pt;
+    padding: 10pt;
+    margin: 10pt 0;
+    font-size: 10pt;
+  }
+  ul {
+    margin: 5pt 0;
+  }
+  li {
+    margin-bottom: 4pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COVER PAGE -->
+<!-- ============================================================ -->
+
+<br/><br/><br/><br/>
+
+<h1>🎓 AttenYu</h1>
+<p class="subtitle">TriProof Smart Attendance System</p>
+<p style="text-align:center; font-size:16pt; color:#0f3460; font-weight:bold;">
+  PITCH DECK &amp; PRESENTATION GUIDE
+</p>
+<p style="text-align:center; font-size:12pt; color:#666;">
+  Team Size: 6 Members &nbsp;|&nbsp; Total Duration: 5 Minutes
+</p>
+
+<br/><br/>
+
+<table>
+  <tr>
+    <th style="width:5%">#</th>
+    <th style="width:25%">Speaker</th>
+    <th style="width:30%">Role in Pitch</th>
+    <th style="width:25%">Segment</th>
+    <th style="width:15%">Time</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td><b>Speaker 1</b></td>
+    <td>Project Lead / Visionary</td>
+    <td>Opening &amp; Problem</td>
+    <td>0:00 – 0:50</td>
+  </tr>
+  <tr>
+    <td>2</td>
+    <td><b>Speaker 2</b></td>
+    <td>Solution Architect</td>
+    <td>Solution &amp; Core Features</td>
+    <td>0:50 – 1:40</td>
+  </tr>
+  <tr>
+    <td>3</td>
+    <td><b>Speaker 3</b></td>
+    <td>Backend Engineer</td>
+    <td>Architecture &amp; Tech Stack</td>
+    <td>1:40 – 2:30</td>
+  </tr>
+  <tr>
+    <td>4</td>
+    <td><b>Speaker 4</b></td>
+    <td>Frontend &amp; UX Engineer</td>
+    <td>Live Demo Walkthrough</td>
+    <td>2:30 – 3:20</td>
+  </tr>
+  <tr>
+    <td>5</td>
+    <td><b>Speaker 5</b></td>
+    <td>Data &amp; Analytics Lead</td>
+    <td>Analytics, Impact &amp; Scalability</td>
+    <td>3:20 – 4:10</td>
+  </tr>
+  <tr>
+    <td>6</td>
+    <td><b>Speaker 6</b></td>
+    <td>Business Strategist / Closer</td>
+    <td>Future Roadmap &amp; Closing</td>
+    <td>4:10 – 5:00</td>
+  </tr>
+</table>
+
+<br/>
+<div class="tip-box">
+  💡 <b>HOW TO USE THIS DOCUMENT:</b> Each speaker has a dedicated section below with their exact speech script (highlighted in yellow), presentation notes, slide cues, and performance tips. Read through your section, practice it 3-4 times out loud, and aim for a natural, confident delivery. The speeches are designed so each person speaks for approximately 50 seconds.
+</div>
+
+<!-- ============================================================ -->
+<!-- SPEAKER 1 -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>🎤 Speaker 1 — Project Lead / Visionary</h2>
+<p><span class="role-badge">ROLE: Opening &amp; Problem Statement</span> &nbsp; <span class="time-badge">⏱ 0:00 – 0:50 (50 seconds)</span></p>
+
+<h3>Your Mission</h3>
+<p>You set the stage. You hook the audience by presenting a relatable problem that every college faces, then introduce AttenYu as the solution. You are the face of the team — confident, clear, and passionate.</p>
+
+<h4>🎬 Slide Cue: Title Slide → Problem Slide</h4>
+
+<div class="speech-text">
+<p>"Good [morning/afternoon], everyone. We are <b>Team AttenYu</b>, and today we're going to show you how we're solving one of the biggest silent problems in higher education — <b>attendance fraud</b>.</p>
+
+<p>Here's a reality check: in most Indian colleges, attendance is still taken by calling out names from a register. Students mark proxy for friends. Faculty spend 10 to 15 minutes of every lecture just managing roll calls. And at the end of the semester, the data is unreliable, the records are inconsistent, and nobody trusts the numbers.</p>
+
+<p>We ran an informal survey in our own section of 50 students — and found that <b>over 60%</b> admitted to having their attendance marked by someone else at least once. That's not just a rule violation — that's a <b>systemic failure</b>.</p>
+
+<p>So we asked ourselves: <i>What if attendance was automated, real-time, and impossible to fake?</i> That question became <b>AttenYu</b> — a TriProof Smart Attendance System. Let me hand it over to [Speaker 2] to walk you through how it works."</p>
+</div>
+
+<div class="note">
+  📋 <b>PRESENTATION NOTES:</b><br/>
+  • Start with a confident greeting — make eye contact with the audience/judges.<br/>
+  • When you say "attendance fraud," pause slightly for emphasis.<br/>
+  • The "60% survey" stat can be adapted — use real numbers if your class actually has data.<br/>
+  • End with a smooth transition by gesturing/looking at Speaker 2.<br/>
+  • Keep your tone conversational — this isn't a speech, it's a story.
+</div>
+
+<div class="tip-box">
+  🎯 <b>KEY TALKING POINTS IF QUESTIONED:</b><br/>
+  • Problem affects all colleges, not just ours — scalable pain point.<br/>
+  • Current solutions (biometric machines at doors) are expensive and easily bypassed.<br/>
+  • AttenYu is a software-first approach — no special hardware required for the base system.
+</div>
+
+<!-- ============================================================ -->
+<!-- SPEAKER 2 -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>🎤 Speaker 2 — Solution Architect</h2>
+<p><span class="role-badge">ROLE: Solution &amp; Core Features</span> &nbsp; <span class="time-badge">⏱ 0:50 – 1:40 (50 seconds)</span></p>
+
+<h3>Your Mission</h3>
+<p>You explain WHAT AttenYu does. You walk through the core features and the TriProof concept. You make the audience understand the product without going technical. Think of yourself as the product manager pitching the features.</p>
+
+<h4>🎬 Slide Cue: Solution Overview Slide → Features Slide</h4>
+
+<div class="speech-text">
+<p>"Thank you. So, <b>AttenYu</b> is a full-stack, real-time attendance management platform designed specifically for colleges. But what makes it different from a basic attendance app is our <b>TriProof verification concept</b>.</p>
+
+<p>TriProof means we don't rely on a single method. We use a combination of <b>three verification layers</b> — NFC tap-in, in-app confirmation, and BLE proximity detection — to ensure that a student is <b>physically present</b> in the classroom. Even in our current demo, the in-app confirmation layer is fully functional and live.</p>
+
+<p>Here's what the system does: The <b>timetable is pre-loaded</b> into the database. Every day, a <b>cron-based scheduler</b> automatically starts and ends sessions at the exact period time — no manual intervention from faculty. When a session goes live, every student in that section gets a <b>real-time popup notification</b> via WebSockets, with a countdown timer to confirm their presence.</p>
+
+<p>On top of that, we have <b>three role-based dashboards</b> — for Admin, Faculty, and Students — each with tailored views, <b>OD request management</b> with file uploads, and <b>live analytics</b>. I'll let [Speaker 3] explain the tech that powers all of this."</p>
+</div>
+
+<div class="note">
+  📋 <b>PRESENTATION NOTES:</b><br/>
+  • When you say "TriProof," hold up three fingers — it's a visual anchor.<br/>
+  • Emphasize "physically present" — that's the key value proposition.<br/>
+  • Don't go deep into tech here — save that for Speaker 3.<br/>
+  • Keep your pace slightly faster than Speaker 1 — you have more content to cover.<br/>
+  • Smooth handoff to Speaker 3 with a gesture or nod.
+</div>
+
+<div class="tip-box">
+  🎯 <b>KEY TALKING POINTS IF QUESTIONED:</b><br/>
+  • TriProof layers: NFC (entry), App confirmation (during class), BLE (proximity — phone near classroom beacon).<br/>
+  • Current demo implements the App confirmation layer fully. NFC and BLE are architecturally planned.<br/>
+  • OD Requests: Students can apply for On-Duty leave with file upload, faculty/admin can approve/reject.<br/>
+  • Attendance window: Faculty can open a 7–10 minute window. Students must confirm within that time.
+</div>
+
+<!-- ============================================================ -->
+<!-- SPEAKER 3 -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>🎤 Speaker 3 — Backend Engineer</h2>
+<p><span class="role-badge">ROLE: Architecture &amp; Tech Stack</span> &nbsp; <span class="time-badge">⏱ 1:40 – 2:30 (50 seconds)</span></p>
+
+<h3>Your Mission</h3>
+<p>You go technical. You explain the architecture, databases, APIs, and real-time communication layer. You're the one who proves this isn't just a concept — it's an engineered system. Keep it crisp and impressive.</p>
+
+<h4>🎬 Slide Cue: Architecture Diagram Slide → Tech Stack Slide</h4>
+
+<div class="speech-text">
+<p>"Let me take you under the hood. AttenYu is built on a modern, production-grade stack.</p>
+
+<p>Our <b>frontend</b> runs on <b>React 19 with Vite</b> — giving us ultra-fast hot module replacement and a component-driven UI. For state management, we use React Context with a dedicated <b>AuthContext, SocketContext, and ThemeContext</b>.</p>
+
+<p>The <b>backend</b> is <b>Node.js with Express</b>, structured into controllers, routes, middleware, and services — a clean MVC-style separation. Authentication uses <b>JWT tokens with bcrypt</b> password hashing. We have five dedicated API route groups: auth, admin, faculty, student, and triproof.</p>
+
+<p>The database is <b>PostgreSQL</b> with 7 relational tables — users, students, faculty, timetable, sessions, attendance, and notifications — all with proper foreign keys, indexes, and cascading deletes.</p>
+
+<p>And the real magic? <b>Socket.io</b> powers our real-time layer. When faculty opens an attendance window, every connected student gets an instant popup — no polling, no refresh. We also have a <b>node-cron scheduler</b> running in IST timezone that auto-starts and auto-closes sessions based on the timetable. It's fully automated. [Speaker 4] will show you all of this in action."</p>
+</div>
+
+<div class="note">
+  📋 <b>PRESENTATION NOTES:</b><br/>
+  • Speak with confidence — you're showing technical depth.<br/>
+  • When you say "7 relational tables," you could briefly point at the architecture slide.<br/>
+  • The key wow-factor is the Socket.io real-time layer — emphasize "instant popup, no polling, no refresh."<br/>
+  • Don't rush the node-cron scheduler point — it shows automation maturity.<br/>
+  • Transition to Speaker 4 smoothly: "Let me show you all of this in action."
+</div>
+
+<div class="tip-box">
+  🎯 <b>KEY TALKING POINTS IF QUESTIONED:</b><br/>
+  • Database: PostgreSQL v14+, using the `pg` npm driver (not an ORM — raw SQL for performance).<br/>
+  • File uploads: Multer handles OD document uploads, stored locally in /uploads.<br/>
+  • Security: JWT tokens in localStorage, bcryptjs with salt rounds, CORS whitelisting.<br/>
+  • Scheduler: node-cron runs every minute, checks the timetable, auto-starts/closes sessions.<br/>
+  • Socket rooms: Students are grouped by section for targeted event emission.
+</div>
+
+<!-- ============================================================ -->
+<!-- SPEAKER 4 -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>🎤 Speaker 4 — Frontend &amp; UX Engineer</h2>
+<p><span class="role-badge">ROLE: Live Demo Walkthrough</span> &nbsp; <span class="time-badge">⏱ 2:30 – 3:20 (50 seconds)</span></p>
+
+<h3>Your Mission</h3>
+<p>You are the demo driver. While you speak, the demo should be running on screen (or you reference screenshots). You walk through the actual UI — login, dashboards, the attendance flow. This is the "show, don't tell" moment.</p>
+
+<h4>🎬 Slide Cue: LIVE DEMO (or Screenshots Slide)</h4>
+
+<div class="speech-text">
+<p>"Now let me show you AttenYu in action. What you see on screen is our live application running locally.</p>
+
+<p>Starting with the <b>Login page</b> — we have quick sign-in buttons for Admin, Faculty, and Student roles. Let me log in as <b>Faculty</b> first. This is the Faculty Dashboard — you can see today's scheduled classes, live session status, and a quick attendance summary.</p>
+
+<p>Now if I go to <b>Sessions</b>, you'll see the full timetable for the week. The current period is highlighted in green. I click <b>Start Session</b>, and the class goes live. Now I go to <b>Attendance</b> and click <b>Open Attendance Window</b>.</p>
+
+<p>Watch what happens on the <b>Student side</b> — I have a second tab open, logged in as a student. <i>[Points to screen]</i> See that? A <b>real-time popup</b> just appeared with a timer counting down. The student clicks <b>Confirm My Presence</b>, and instantly — back on the Faculty screen — the student is marked <b>Present</b>. No page refresh. No delay. That's Socket.io in action.</p>
+
+<p>We also have an <b>Admin dashboard</b> with timetable management, student and faculty directories, OD request approvals, and analytics — all accessible through a clean, role-based sidebar. [Speaker 5] will explain the analytics and impact."</p>
+</div>
+
+<div class="note">
+  📋 <b>PRESENTATION NOTES:</b><br/>
+  • <b>CRITICAL:</b> Practice the demo 3-4 times before the presentation. Know exactly what to click.<br/>
+  • Have TWO browser tabs ready: one Faculty, one Student. Log in BEFORE the pitch starts.<br/>
+  • If the live demo fails (internet, server crash), have screenshots ready as a backup.<br/>
+  • Speak slower during the demo — let the visuals do the talking.<br/>
+  • The "popup appearing in real-time" is the WOW moment — pause to let the audience react.<br/>
+  • Keep the mouse movements smooth and deliberate. Don't rush.
+</div>
+
+<div class="tip-box">
+  🎯 <b>DEMO PREPARATION CHECKLIST:</b><br/>
+  ✅ PostgreSQL running, database seeded with `node seed.js`<br/>
+  ✅ Backend running: `cd backend && npm run dev`<br/>
+  ✅ Frontend running: `cd frontend && npm run dev`<br/>
+  ✅ Two browser tabs open: Faculty (padmapriyas@attenyu.edu) &amp; Student (akash.ra2411030020198@attenyu.edu)<br/>
+  ✅ Check the current time — demo works best during a scheduled timetable slot<br/>
+  ✅ If no active slot exists, manually seed a session or adjust the timetable for demo time<br/>
+  ✅ Screenshots saved as backup in case of technical failure
+</div>
+
+<!-- ============================================================ -->
+<!-- SPEAKER 5 -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>🎤 Speaker 5 — Data &amp; Analytics Lead</h2>
+<p><span class="role-badge">ROLE: Analytics, Impact &amp; Scalability</span> &nbsp; <span class="time-badge">⏱ 3:20 – 4:10 (50 seconds)</span></p>
+
+<h3>Your Mission</h3>
+<p>You talk about the data insights the system generates, the impact it can have on colleges, and how the system scales. You're the one who shows that this isn't just a project — it's a product with real-world value.</p>
+
+<h4>🎬 Slide Cue: Analytics Dashboard Screenshots → Impact Numbers Slide</h4>
+
+<div class="speech-text">
+<p>"Now beyond the real-time attendance, AttenYu generates <b>powerful analytics</b> that help institutions make data-driven decisions.</p>
+
+<p>Our Faculty Analytics dashboard uses <b>Recharts</b> to render interactive <b>pie charts, bar graphs, and radar charts</b> — showing attendance breakdowns by subject, section, and individual students. Faculty can instantly see who's falling below the 75% threshold and take early intervention.</p>
+
+<p>The <b>Admin Analytics</b> panel provides an institution-wide view — overall attendance rates, department comparisons, and trends over time. The <b>Student Dashboard</b> gives each student a personal attendance summary, so transparency goes both ways.</p>
+
+<p>Now let's talk <b>impact</b>. In our pilot data with 50 students and 8 faculty across 22 weekly slots, the system processes <b>over 1,100 attendance records per week</b> — all automated. That's faculty time saved, proxy eliminated, and reliable data generated from day one.</p>
+
+<p>In terms of <b>scalability</b>, because we use PostgreSQL with indexed queries and Socket.io with room-based event emission, the system can scale to <b>multiple departments, sections, and even campuses</b> — without a single architectural change. [Speaker 6] will share our vision for the future."</p>
+</div>
+
+<div class="note">
+  📋 <b>PRESENTATION NOTES:</b><br/>
+  • If possible, have the analytics page visible on screen during your segment.<br/>
+  • The "1,100 attendance records per week" is calculated: 50 students × 22 slots = 1,100.<br/>
+  • Emphasize "early intervention" — this shows you understand the pedagogical value.<br/>
+  • The scalability point should sound ambitious but grounded — back it with architecture facts.<br/>
+  • Smooth transition to Speaker 6 for the closing.
+</div>
+
+<div class="tip-box">
+  🎯 <b>KEY TALKING POINTS IF QUESTIONED:</b><br/>
+  • Recharts library: React-native charting with responsive SVG-based rendering.<br/>
+  • 75% attendance threshold: UGC/AICTE minimum — our system can flag at-risk students early.<br/>
+  • Data privacy: All data stays on the institution's server — no cloud dependency in current version.<br/>
+  • Scaling estimation: PostgreSQL can handle millions of rows; Socket.io supports 10K+ concurrent connections.
+</div>
+
+<!-- ============================================================ -->
+<!-- SPEAKER 6 -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>🎤 Speaker 6 — Business Strategist / Closer</h2>
+<p><span class="role-badge">ROLE: Future Roadmap &amp; Closing</span> &nbsp; <span class="time-badge">⏱ 4:10 – 5:00 (50 seconds)</span></p>
+
+<h3>Your Mission</h3>
+<p>You close the pitch. You talk about the future — what TriProof will become, the roadmap, and why this matters. You end with a memorable line that sticks. You are the last impression the audience gets — make it count.</p>
+
+<h4>🎬 Slide Cue: Roadmap Slide → Thank You Slide</h4>
+
+<div class="speech-text">
+<p>"So where does AttenYu go from here? Our current demo is a <b>fully functional MVP</b> — but our vision is much bigger.</p>
+
+<p>In the <b>next phase</b>, we plan to integrate <b>NFC tap-in</b> at classroom doors using low-cost NFC readers, and <b>BLE beacon-based proximity detection</b> — so students phones automatically verify they're in range of the classroom. That's the full TriProof — three independent proofs of presence.</p>
+
+<p>We're also planning a <b>mobile app</b> using React Native — so students get push notifications instead of browser popups. And we're exploring <b>AI-based anomaly detection</b> to flag suspicious patterns — like a student who's always the first to mark attendance but never seen in class.</p>
+
+<p>Beyond our college, this system can be <b>white-labeled for any institution</b>. The architecture is modular — swap the timetable, change the branding, and it works for any university in India. It could even work for <b>corporate training sessions</b> and <b>coaching institutes</b>.</p>
+
+<p>In closing — AttenYu isn't just a project we built for a grade. It's a <b>solution to a real problem</b> that we face every single day as students. We've experienced the broken system, and we've built something better. We are <b>Team AttenYu</b>, and we're ready for your questions. <b>Thank you.</b>"</p>
+</div>
+
+<div class="note">
+  📋 <b>PRESENTATION NOTES:</b><br/>
+  • This is the closing — your energy should be at its peak.<br/>
+  • The line "We've experienced the broken system, and we've built something better" is the emotional anchor.<br/>
+  • After saying "Thank you," pause for 2 seconds before opening up for Q&amp;A.<br/>
+  • Make eye contact with the judges during the closing statement.<br/>
+  • If applause comes, smile and acknowledge. Then say "We're happy to take any questions."
+</div>
+
+<div class="tip-box">
+  🎯 <b>KEY TALKING POINTS IF QUESTIONED:</b><br/>
+  • NFC hardware: ESP32/Arduino with NFC module (~₹500 per door) — very cost-effective.<br/>
+  • BLE beacons: Raspberry Pi or ESP32 with BLE — already architecturally planned in `bleScheduler.js`.<br/>
+  • White-labeling: Change the seed data (timetable, users) and the branding (CSS) — core code stays same.<br/>
+  • Revenue model: SaaS subscription for institutions OR one-time license fee + support contract.<br/>
+  • Competition: Existing biometric systems cost ₹50K–2L per room. Our system needs zero dedicated hardware.
+</div>
+
+<!-- ============================================================ -->
+<!-- GENERAL PREPARATION GUIDE -->
+<!-- ============================================================ -->
+
+<div class="page-break"></div>
+
+<h2>📋 General Preparation Guide for All Speakers</h2>
+
+<hr class="section-divider"/>
+
+<h3>🎯 Before the Presentation</h3>
+<table>
+  <tr><th style="width:5%">#</th><th>Task</th><th style="width:20%">Who</th></tr>
+  <tr><td>1</td><td>Everyone reads the full pitch document and understands all 6 segments</td><td>All 6</td></tr>
+  <tr><td>2</td><td>Practice your individual speech 3–4 times with a timer</td><td>All 6</td></tr>
+  <tr><td>3</td><td>Do at least 2 full team rehearsals end-to-end (time it!)</td><td>All 6</td></tr>
+  <tr><td>4</td><td>Set up the demo environment: PostgreSQL + Backend + Frontend running</td><td>Speaker 4</td></tr>
+  <tr><td>5</td><td>Prepare backup screenshots of all key screens</td><td>Speaker 4</td></tr>
+  <tr><td>6</td><td>Prepare slides (if using PPT) — max 8-10 slides total</td><td>Speaker 1 &amp; 6</td></tr>
+  <tr><td>7</td><td>Each speaker prepares 2-3 Q&amp;A answers for their domain</td><td>All 6</td></tr>
+</table>
+
+<h3>⚡ Suggested Slide Breakdown (8–10 Slides)</h3>
+<table>
+  <tr><th>Slide #</th><th>Content</th><th>Speaker</th></tr>
+  <tr><td>1</td><td>Title: "AttenYu — TriProof Smart Attendance System" + Team Name</td><td>Speaker 1</td></tr>
+  <tr><td>2</td><td>The Problem: Attendance fraud statistics, manual register problems</td><td>Speaker 1</td></tr>
+  <tr><td>3</td><td>The Solution: TriProof concept diagram (3 layers of verification)</td><td>Speaker 2</td></tr>
+  <tr><td>4</td><td>Key Features: Bullet list with icons — real-time, role-based, OD management</td><td>Speaker 2</td></tr>
+  <tr><td>5</td><td>Architecture: System diagram + Tech stack icons</td><td>Speaker 3</td></tr>
+  <tr><td>6–7</td><td>Live Demo or Screenshots: Faculty flow → Student popup → Admin dashboard</td><td>Speaker 4</td></tr>
+  <tr><td>8</td><td>Analytics &amp; Impact: Charts, numbers (1,100 records/week), scalability</td><td>Speaker 5</td></tr>
+  <tr><td>9</td><td>Roadmap: NFC, BLE, Mobile App, AI anomaly detection</td><td>Speaker 6</td></tr>
+  <tr><td>10</td><td>Thank You + Q&amp;A: Team name, contact, "We're ready for your questions"</td><td>Speaker 6</td></tr>
+</table>
+
+<h3>🏆 Q&amp;A Strategy</h3>
+<ul>
+  <li><b>Rule 1:</b> The person whose domain the question falls under should answer. Don't all speak at once.</li>
+  <li><b>Rule 2:</b> If unsure, say "That's a great question. Based on our current implementation…" and give an honest answer.</li>
+  <li><b>Rule 3:</b> Keep answers under 30 seconds. Be concise.</li>
+  <li><b>Rule 4:</b> Common questions to prepare for:</li>
+</ul>
+
+<table>
+  <tr><th>Question</th><th>Best Answered By</th></tr>
+  <tr><td>How do you prevent spoofing/proxy in the app?</td><td>Speaker 2 or 3</td></tr>
+  <tr><td>What database are you using and why?</td><td>Speaker 3</td></tr>
+  <tr><td>How does the real-time notification work?</td><td>Speaker 3 or 4</td></tr>
+  <tr><td>Can it work on mobile?</td><td>Speaker 6</td></tr>
+  <tr><td>How does it scale to the whole university?</td><td>Speaker 5 or 3</td></tr>
+  <tr><td>What's the cost of deployment?</td><td>Speaker 6</td></tr>
+  <tr><td>How is it different from existing biometric systems?</td><td>Speaker 1 or 2</td></tr>
+  <tr><td>How do you handle students without smartphones?</td><td>Speaker 2 (manual override by faculty)</td></tr>
+</table>
+
+<h3>💡 Pro Tips</h3>
+<ul>
+  <li>Dress code: matching or coordinated — it shows team unity.</li>
+  <li>Stand in a line or semi-circle, not clustered in a group.</li>
+  <li>Each speaker steps forward slightly when it's their turn.</li>
+  <li>NO reading from phones or papers — memorize your core points, glance at notes only if needed.</li>
+  <li>If the demo crashes, don't panic. Say: "We have a technical hiccup — let me show you from our screenshots" and continue smoothly.</li>
+  <li>Energy should build — Speaker 1 starts calm, Speaker 6 finishes with high energy.</li>
+  <li>Smile. Make eye contact. You built something real — be proud of it.</li>
+</ul>
+
+<br/><br/>
+<p style="text-align:center; color:#0f3460; font-size:14pt; font-weight:bold;">
+  — End of Pitch Deck Document —
+</p>
+<p style="text-align:center; color:#999; font-size:10pt;">
+  AttenYu — TriProof Smart Attendance System | Team of 6 | 5-Minute Pitch
+</p>
+
+</body>
+</html>

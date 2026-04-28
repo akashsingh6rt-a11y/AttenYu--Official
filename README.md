@@ -33,16 +33,16 @@ A production-ready college attendance platform with real-time WebSocket sessions
 
 > **Email pattern:** `<firstname>.<regno>@attenyu.edu` — **Password:** `Student@123`
 
-| # | Name                  | Reg No          | Email                                      |
-|---|-----------------------|-----------------|--------------------------------------------|
-| 1  | Akash Singh          | RA2411030020198 | akash.ra2411030020198@attenyu.edu          |
-| 2  | Priya Sharma         | RA2411030020199 | priya.ra2411030020199@attenyu.edu          |
-| 3  | Rahul Verma          | RA2411030020200 | rahul.ra2411030020200@attenyu.edu          |
-| 4  | Aditya Kumar         | RA2411030020201 | aditya.ra2411030020201@attenyu.edu         |
+| # | Name                  | Reg No          | Email                                      | Password    |
+|---|-----------------------|-----------------|--------------------------------------------|-------------|
+| 1  | Akash Singh          | RA2411030020198 | akash.ra2411030020198@attenyu.edu          | Studnet@123
+| 2  | Priya Sharma         | RA2411030020199 | priya.ra2411030020199@attenyu.edu          | Studnet@123
+| 3  | Rahul Verma          | RA2411030020200 | rahul.ra2411030020200@attenyu.edu          | Studnet@123
+| 4  | Aditya Kumar         | RA2411030020201 | aditya.ra2411030020201@attenyu.edu         | Studnet@123
 | 5  | Sneha Patel          | RA2411030020202 | sneha.ra2411030020202@attenyu.edu          |
-| 6  | Arjun Nair           | RA2411030020203 | arjun.ra2411030020203@attenyu.edu          |
+| 6  | Arjun Nair           | RA2411030020203 | arjun.ra2411030020203@attenyu.edu          |same for all
 | 7  | Kavya Reddy          | RA2411030020204 | kavya.ra2411030020204@attenyu.edu          |
-| 8  | Rohan Gupta          | RA2411030020205 | rohan.ra2411030020205@attenyu.edu          |
+| 8  | Rohan Gupta          | RA2411030020205 | rohan.ra2411030020205@attenyu.edu          | 
 | 9  | Divya Menon          | RA2411030020206 | divya.ra2411030020206@attenyu.edu          |
 | 10 | Karthik Rajan        | RA2411030020207 | karthik.ra2411030020207@attenyu.edu        |
 | 11 | Ananya Das           | RA2411030020208 | ananya.ra2411030020208@attenyu.edu         |
@@ -90,13 +90,13 @@ A production-ready college attendance platform with real-time WebSocket sessions
 
 ## 📅 CS-D Weekly Timetable (IST)
 
-| Day       | 08:00–08:50        | 08:50–09:40        | 09:50–10:40        | 10:40–11:30        | 13:10–14:00          | 14:00–14:50        |
-|-----------|--------------------|--------------------|--------------------|--------------------|----------------------|--------------------|
-| Monday    | CCTS (Sylviya)     | —                  | PQT (Padmapriyas)  | AI (Lakshmi)       | DBMS (Snedy)         | DAA (Ancy Breen)   |
-| Tuesday   | PQT (Padmapriyas)  | CNS (Shanthi)      | DAA (Ancy Breen)   | AI (Lakshmi)       | DAA Lab (Ancy Breen) | SE (Jesu)          |
-| Wednesday | —                  | DTM (Loganathan) * | DAA (Ancy Breen)   | DTM (Loganathan) * | —                    | —                  |
-| Thursday  | —                  | —                  | DBMS (Snedy)       | PQT (Padmapriyas)  | DAA (Ancy Breen)     | CNS (Shanthi)      |
-| Friday    | DBMS (Snedy)       | PQT (Padmapriyas)  | AI (Lakshmi)       | CNS (Shanthi)      | —                    | —                  |
+| Day       | 08:00–08:50        | 08:50–09:40        | 09:50–10:40        | 10:40–11:30        | 13:10–14:00          | 14:00–14:50        | 14:50–15:40   | 15:40–16:00     |
+|-----------|--------------------|--------------------|--------------------|--------------------|----------------------|--------------------|---------------|-----------------|
+| Monday    | CCTS (Sylviya)     | —                  | PQT (Padmapriyas)  | AI (Lakshmi)       | DBMS (Snedy)         | DAA (Ancy Breen)   | —             | —               |
+| Tuesday   | PQT (Padmapriyas)  | CNS (Shanthi)      | DAA (Ancy Breen)   | AI (Lakshmi)       | DAA Lab (Ancy Breen) | SE (Jesu)          | SE (Jesu)     | Extra Class     |
+| Wednesday | —                  | DTM (Loganathan) * | DTM (Loganathan) * | DTM (Loganathan) * | —                    | —                  | —             | —               |
+| Thursday  | —                  | —                  | DBMS (Snedy)       | PQT (Padmapriyas)  | DAA (Ancy Breen)     | CNS (Shanthi)      | —             | —               |
+| Friday    | DBMS (Snedy)       | PQT (Padmapriyas)  | AI (Lakshmi)       | CNS (Shanthi)      | —                    | —                  | —             | —               |
 
 > \* DTM classes held in **B-III 101**. All other classes default to **BMS 952**.
 

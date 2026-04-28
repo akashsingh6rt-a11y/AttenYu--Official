@@ -15,7 +15,7 @@
 const cron = require('node-cron');
 const pool = require('../config/db');
 
-// Timetable period start times → end times (each period = 50 min)
+// Timetable period start times → end times
 const PERIOD_TIMES = {
   '08:00': { end: '08:50', label: 1 },
   '08:50': { end: '09:40', label: 2 },
@@ -24,6 +24,7 @@ const PERIOD_TIMES = {
   '13:10': { end: '14:00', label: 5 },
   '14:00': { end: '14:50', label: 6 },
   '14:50': { end: '15:40', label: 7 },
+  '15:40': { end: '16:00', label: 8 }, // Extra class (20 min)
 };
 
 /**
